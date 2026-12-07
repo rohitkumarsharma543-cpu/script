@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Script">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="manifest" href="script-manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>AI Jyotish Script</title>
+<style>
+:root{
+  --bg:#fbf8f2; --ink:#1c1a17; --muted:#6b645a; --accent:#c2410c; --cue-bg:#eef3ff; --cue-ink:#1e3a8a;
+  --hook-bg:#fff1e6; --line:#e4ddd0; --fs:30px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130f; --ink:#f3efe7; --muted:#a69d8f; --accent:#fb923c; --cue-bg:#1b2440; --cue-ink:#a9c1ff;
+    --hook-bg:#2a1d12; --line:#332e26;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --ink:#f3efe7; --muted:#a69d8f; --accent:#fb923c; --cue-bg:#1b2440; --cue-ink:#a9c1ff;
+  --hook-bg:#2a1d12; --line:#332e26;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.65}
+main{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 2px) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+h1{font-size:1.5em;line-height:1.25;margin:.2em 0 .3em}
+.sub{color:var(--muted);font-size:.7em;margin-bottom:1.2em}
+h2{font-size:1.05em;color:var(--accent);margin:1.8em 0 .4em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:500;font-size:.7em;margin-left:.3em}
+p{margin:.5em 0}
+b{color:var(--accent)}
+.cue{background:var(--cue-bg);color:var(--cue-ink);font-size:.72em;line-height:1.45;padding:.5em .8em;border-radius:10px;margin:.6em 0}
+.cue::before{content:"🎬 SCREEN PE: ";font-weight:700}
+.hook{background:var(--hook-bg);padding:.6em .9em;border-radius:12px;border-left:6px solid var(--accent)}
+.bar{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
+.bar button{font-size:20px;min-width:52px;height:52px;border-radius:26px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media (max-width:600px){:root{--fs:24px}}
+.lines{margin:.9em 0}.lines .ln{padding:.18em 0;border-bottom:1px dashed var(--line)}.lines .ln:last-child{border-bottom:none}
+.lines.hook{padding:.6em .9em}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#vp{position:fixed;inset:0;overflow:hidden;touch-action:none}
+#vp main{will-change:transform}
+.mode{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:5;align-items:center}
+.mode button{font:600 15px system-ui,-apple-system,sans-serif;height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mode button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#micst{font:500 12px system-ui,sans-serif;color:var(--muted);max-width:28vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#micst.live{color:#16a34a}
+#tip{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#1c1a17;color:#fff;font-size:15px;line-height:1.4;padding:12px 14px;border-radius:12px;z-index:6;display:none}
+#tip b{color:#fb923c}
+</style>
+</head>
+<body>
+<div id="vp"><main>
+<h1>AI jyotishi ne kamaye ₹60 crore – ab machine batayegi aapki kismat?</h1>
+<div class="sub">Rohit Parashar · Video Script · Lagbhag 17–18 minute raw → cut + 1.15x ke baad ~14 minute (intro + subscribe ke saath ~14) · 26 Nov 2026<br>A− / A+ se akshar chhote-bade karo. Neeli boxes sirf editing ke liye hain, bolni nahi hain. AstroSage ke aankde company ke apne daave hain – isliye "company ke mutabik" bolna.</div>
+
+<h2>1. HOOK <small>(0:00 – 1:09)</small></h2>
+<div class="lines hook"><div class="ln">Aaj poori duniya mein ek <b>race</b> chal rahi hai.</div><div class="ln"><b>AI ki race.</b></div></div>
+<div class="lines"><div class="ln"><b>America</b> AI se nayi dawaiyan aur naye chips bana raha hai.</div><div class="ln"><b>China</b> AI se factory, robot aur hathiyar bana raha hai.</div><div class="ln">Badi-badi companies is saal AI pe <b>lakhon crore rupaye</b> laga rahi hain –</div><div class="ln">taaki aane wala zamana unka ho.</div></div>
+<div class="lines hook"><div class="ln">Aur hamare desh ka naujawan?</div><div class="ln">Woh AI se pooch raha hai –</div><div class="ln"><b>"meri shaadi kab hogi?"</b></div><div class="ln"><b>"meri naukri kab lagegi?"</b></div></div>
+<div class="lines"><div class="ln">Duniya AI se apna <b>bhavishya bana</b> rahi hai…</div><div class="ln">aur hum AI se apna <b>bhavishya pooch</b> rahe hain.</div></div>
+<div class="lines"><div class="ln">Ek AI jyotishi ne <b>11 mahine</b> mein <b>14 crore sawaalon</b> ke jawab diye,</div><div class="ln">aur company ke mutabik <b>60 crore rupaye</b> se zyada kama liye.</div></div>
+<div class="lines hook"><div class="ln">Yeh hamare naujawan ki haar nahi hai.</div><div class="ln">Yeh us <b>system ki haar</b> hai,</div><div class="ln">jisne use <b>sawaal poochna</b> to sikhaya…</div><div class="ln">par <b>jawab dhoondhne ka mauka</b> nahi diya.</div></div>
+<div class="lines"><div class="ln">Aaj is video mein main aapko bataunga –</div><div class="ln">yeh AI jyotish ka dhandha kitna bada hai, paisa kaise banta hai,</div><div class="ln">hamara naujawan isme kyon phans raha hai,</div><div class="ln">aapka data kahan ja raha hai –</div><div class="ln">aur last mein, <b>AI ka sahi istemaal</b> karke apna bhavishya kaise <b>banaya</b> ja sakta hai.</div></div>
+<div class="cue">Split screen: left = AI lab / chip / robot B-roll ("America · China") | right = raat mein phone pe kundli app chalata ladka · Text: "वो AI से भविष्य बना रहे हैं… हम AI से भविष्य पूछ रहे हैं" · "₹60 करोड़ · 14 करोड़ सवाल" · SFX: heartbeat → sub-drop</div>
+
+<h2>2. INTRO <small>(1:09 – 1:23)</small></h2>
+<div class="lines"><div class="ln">Namaste dosto, main aapka dost <b>Rohit</b>.</div></div>
+<div class="cue">RP_intro yahin lagega</div>
+
+<h2>3. Yeh AI jyotishi hai kya? <small>(1:23 – 2:19)</small></h2>
+<div class="lines"><div class="ln">Pehle hum kundli dikhane <b>pandit ji</b> ke paas jaate the.</div><div class="ln">Ghar ke bade saath jaate the, kundli milti thi, baat hoti thi.</div></div>
+<div class="lines"><div class="ln">Phir aaye <b>apps</b> –</div><div class="ln">jahan phone pe asli jyotishi se baat karo,</div><div class="ln">aur <b>har minute ke paise</b> do.</div></div>
+<div class="lines"><div class="ln">Ab teesra daur aa gaya hai – <b>AI jyotishi</b>.</div><div class="ln">Aap apni janam taareekh, samay aur jagah daaliye,</div><div class="ln">aur sawaal poochiye –</div><div class="ln"><b>shaadi kab hogi? naukri lagegi ya nahi? business chalega ya nahi?</b></div><div class="ln">Jawab turant aata hai.</div><div class="ln"><b>Raat ke teen baje bhi.</b></div><div class="ln">Na line mein lagna, na kisi se sharmana.</div></div>
+<div class="lines"><div class="ln">AstroSage naam ke app ne <b>January 2026</b> mein</div><div class="ln">aisa hi ek AI jyotishi utaara –</div><div class="ln">naam hai <b>"Rahasya Veda"</b>.</div><div class="ln">11 mahine mein iske <b>10 lakh se zyada followers</b> ho gaye,</div><div class="ln">aur <b>11 lakh se zyada reviews</b>.</div></div>
+<div class="lines"><div class="ln">Aur yeh akela nahi hai.</div><div class="ln">Usi app pe karib <b>40 AI jyotishi</b> hain,</div><div class="ln">jo company ke mutabik har mahine <b>3 crore se zyada sawaalon</b> ke jawab de rahe hain.</div></div>
+<div class="cue">Pandit ji → phone app → AI chat: 3-step timeline graphic · App screen-style card (apna banaya, logo nahi) · Card: "Jan 2026 → Nov 2026: 10 लाख+ followers" · "40 AI ज्योतिषी · 3 करोड़ सवाल/महीना"</div>
+
+<h2>4. Kitna bada dhandha hai? <small>(2:19 – 3:24)</small></h2>
+<div class="lines"><div class="ln">Ab zara paise ka hisaab dekhiye.</div><div class="ln">Yeh aankde <b>company ke apne</b> hain.</div></div>
+<div class="lines"><div class="ln">Is saal January se November tak</div><div class="ln">AstroSage ki kamai karib <b>178 crore rupaye</b> rahi.</div><div class="ln">Ismein se <b>91 crore</b> – sirf AI jyotishiyon se aaye.</div><div class="ln">Pichhle saal yahi kamai <b>11 crore</b> ke aaspaas thi.</div><div class="ln">Yaani ek saal mein karib <b>aath guna</b>.</div></div>
+<div class="lines"><div class="ln">Company ke CEO khud keh rahe hain –</div><div class="ln">unki karib <b>60% kamai ab AI se</b> aati hai.</div><div class="ln">Do saal pehle yeh poora dhandha</div><div class="ln">insaani jyotishiyon pe chalta tha.</div></div>
+<div class="lines"><div class="ln">Ab doosri company dekhiye – <b>Astrotalk</b>.</div><div class="ln">Reports ke mutabik iski kamai</div><div class="ln"><b>FY23 mein 282 crore</b> thi,</div><div class="ln">aur <b>FY25 mein 1,214 crore</b> ho gayi.</div><div class="ln">Isi saal yeh <b>unicorn</b> ban gayi –</div><div class="ln">yaani <b>1 billion dollar</b> ki company.</div></div>
+<div class="lines"><div class="ln">Aur ab <b>Jio</b> bhi aa gaya hai –</div><div class="ln"><b>"JioAstro"</b> ke naam se,</div><div class="ln">AI wala Vedic jyotish, Hindi, English, Marathi aur Gujarati mein.</div></div>
+<div class="lines hook"><div class="ln">Poore Bharat ka jyotish bazaar</div><div class="ln"><b>7 billion dollar</b> se zyada ka maana jaata hai.</div><div class="ln">Aur online jyotish ka bazaar</div><div class="ln">2026 mein karib <b>39 crore dollar</b> ka hai,</div><div class="ln">jo 2032 tak <b>2.3 billion dollar</b> tak pahunchne ka anumaan hai.</div></div>
+<div class="cue">Bars card: AI kamai ₹10.9 Cr → ₹91 Cr · Card: "AI = 60% कमाई" · Bars: Astrotalk FY23 ₹282 Cr → FY25 ₹1,214 Cr · Jio logo (Commons) · Big stat: "$7 Billion+" · Line chart $0.39B (2026) → $2.32B (2032) · SFX: sub-drop</div>
+
+<h2>5. Paisa banta kaise hai? <small>(3:24 – 4:17)</small></h2>
+<div class="lines"><div class="ln">Ab samajhiye, yeh paisa banta kaise hai.</div><div class="ln">Zyadatar apps mein <b>pehla sawaal ya pehli chat free</b> hoti hai.</div><div class="ln">Jaise hi baat dilchasp hoti hai –</div><div class="ln"><b>aage ke liye wallet recharge</b> karo.</div><div class="ln">Phir har minute ya har sawaal ke paise.</div></div>
+<div class="lines"><div class="ln">Aur jawab ke saath aksar aata hai <b>"upaay"</b> –</div><div class="ln">yeh pooja karwa lo, yeh ratna pehen lo, yeh dhaaga baandh lo.</div><div class="ln">Aur in apps ki <b>apni dukaan</b> bhi hai.</div><div class="ln">Reports ke mutabik Astrotalk ke store ne akele 2025 mein</div><div class="ln"><b>140 crore rupaye</b> se zyada ka saamaan becha.</div></div>
+<div class="lines hook"><div class="ln">Matlab dhandha sirf jawab ka nahi hai.</div><div class="ln">Dhandha hai <b>darr ka</b>,</div><div class="ln">aur us darr ke <b>ilaaj ka</b>.</div></div>
+<div class="lines"><div class="ln">Main yeh nahi keh raha ki har pooja ya har ratna galat hai.</div><div class="ln">Woh aapki aastha hai.</div><div class="ln">Lekin jab ek <b>company</b> aapko pehle darr bataye,</div><div class="ln">aur phir usi darr ka ilaaj <b>bechne</b> lage –</div><div class="ln">to aapko ek baar ruk kar sochna chahiye.</div></div>
+<div class="cue">Phone: "पहली chat FREE" → "Wallet recharge ₹" animation · Store B-roll: pooja samagri / ratna (generic) · Card: "Store: ₹140 Cr+ (2025, reports)" · Text: "डर → उपाय → पैसा"</div>
+
+<h2>6. Duniya AI se kya kar rahi hai? <small>(4:17 – 5:16)</small></h2>
+<div class="lines"><div class="ln">Ab chaliye, wapas us <b>race</b> pe aate hain.</div><div class="ln">Duniya AI se kar kya rahi hai?</div></div>
+<div class="lines"><div class="ln"><b>America</b> ki sabse badi tech companies</div><div class="ln">is saal AI ke data centre aur machines pe</div><div class="ln">karib <b>700 billion dollar</b> kharch kar rahi hain –</div><div class="ln">yaani <b>60 lakh crore rupaye</b> se zyada.</div><div class="ln">Sirf ek project <b>"Stargate"</b> mein</div><div class="ln"><b>500 billion dollar</b> lagane ka plan hai.</div></div>
+<div class="lines"><div class="ln"><b>China</b> ki badi AI companies ne</div><div class="ln">is saal apna AI kharcha karib <b>doguna</b> kar diya –</div><div class="ln">karib <b>139 billion dollar</b>.</div></div>
+<div class="lines"><div class="ln">Aur <b>Bharat</b>?</div><div class="ln">Sarkar ne <b>IndiaAI Mission</b> ke liye</div><div class="ln">5 saal mein <b>10,372 crore rupaye</b> rakhe hain.</div><div class="ln">Is mission mein <b>38,000 se zyada GPU</b> jode gaye hain –</div><div class="ln">GPU yaani woh chip jis par AI chalta hai –</div><div class="ln">aur startups ko sasti computing di ja rahi hai.</div><div class="ln">Yeh achhi shuruaat hai.</div></div>
+<div class="lines hook"><div class="ln">Lekin sochiye –</div><div class="ln">jab duniya AI se <b>dawaai, chip aur robot</b> bana rahi hai,</div><div class="ln">tab hamare yahan AI ki</div><div class="ln">sabse tezi se badhti kamai wali kahaniyon mein ek hai –</div><div class="ln"><b>kismat batana</b>.</div></div>
+<div class="cue">US data centre B-roll · Big stat "$700 Billion (2026, US Big Tech)" · Card "Stargate: $500B" · China factory/robot B-roll · "$139B · 2x" · IndiaAI card: "₹10,372 Cr · 38,000+ GPU" · Tiranga + chip B-roll</div>
+
+<h2>7. Sawaal pooch kaun raha hai? <small>(5:16 – 7:12)</small></h2>
+<div class="lines hook"><div class="ln">Ab sabse chaunkane wali baat.</div><div class="ln">Yeh sawaal pooch <b>kaun</b> raha hai?</div></div>
+<div class="lines"><div class="ln">Company ke mutabik,</div><div class="ln">karib <b>60% sawaal 18 se 34 saal</b> ke logon ke hain.</div><div class="ln">Yaani woh umar,</div><div class="ln">jismein insaan padhai khatam karta hai,</div><div class="ln">naukri dhoondhta hai,</div><div class="ln">shaadi ke baare mein sochta hai.</div></div>
+<div class="lines"><div class="ln">Aur sabse zyada sawaal kis par?</div><div class="ln"><b>Naukri aur shaadi.</b></div><div class="ln">Company kehti hai, karib <b>55% sawaal</b> inhi do par hain.</div></div>
+<div class="lines"><div class="ln">Ab sarkar ka apna data dekhiye.</div><div class="ln"><b>PLFS</b> – yaani sarkar ka rozgaar survey –</div><div class="ln">10 November ko aaya.</div><div class="ln">Shehron mein <b>15 se 29 saal</b> ke naujawanon mein</div><div class="ln">berozgaari <b>18.9%</b> hai –</div><div class="ln">pichhle <b>6 quarter mein sabse zyada</b>.</div><div class="ln">Aur shehron ki <b>naujawan ladkiyon</b> mein yeh <b>26%</b> se upar hai.</div></div>
+<div class="lines"><div class="ln">Yaani shehar ka <b>har paanchwa</b> naujawan,</div><div class="ln">jo kaam dhoondh raha hai,</div><div class="ln">use kaam nahi mil raha.</div></div>
+<div class="lines"><div class="ln">Jis desh mein <b>lakhon bachche</b></div><div class="ln">ek sarkari naukri ke form ke liye saalon taiyaari karte hain…</div><div class="ln">jahan <b>paper leak</b> hota hai,</div><div class="ln"><b>result saalon latakta</b> hai…</div><div class="ln">wahan naujawan agar raat ke do baje phone pe pooch raha hai –</div><div class="ln"><b>"meri naukri kab lagegi?"</b></div></div>
+<div class="lines"><div class="ln">Ek misaal se samajhiye.</div><div class="ln">Maan lijiye ek ladka hai – naam rakh lete hain <b>Aman</b>.</div><div class="ln">Umar 26 saal. B.Tech kiya hai.</div><div class="ln">Teen saal se sarkari naukri ki taiyaari kar raha hai.</div><div class="ln">Do exam ke paper leak ho gaye, ek ka result abhi tak nahi aaya.</div><div class="ln">Ghar wale shaadi ki baat kar rahe hain,</div><div class="ln">rishtedaar poochte hain – "beta, kya kar rahe ho aajkal?"</div></div>
+<div class="lines"><div class="ln">Raat ko Aman phone uthata hai.</div><div class="ln">Kisi ko bata nahi sakta, sharm aati hai.</div><div class="ln">To woh AI se poochta hai –</div><div class="ln"><b>"meri naukri kab lagegi?"</b></div><div class="ln">AI kehta hai – "agle saal ka March aapke liye shubh hai."</div><div class="ln">Aman ko ek raat ka <b>sukoon</b> mil jaata hai.</div><div class="ln">Lekin uski asli problem – naukri – wahi ki wahi hai.</div></div>
+<div class="lines"><div class="ln">Aur yeh sirf Aman ki kahani nahi hai.</div><div class="ln">Yeh desh ke <b>lakhon naujawanon</b> ki kahani hai.</div></div>
+<div class="lines hook"><div class="ln">To yeh sirf jyotish ki khabar nahi hai.</div><div class="ln">Yeh <b>bechaini</b> ki khabar hai.</div></div>
+<div class="cue">Card: 18-24 = 19% · 25-34 = 40% · Card: "नौकरी + शादी ≈ 55%" · Big stat: "18.9% शहरी युवा बेरोज़गारी (Jul-Sep 2026, PLFS)" · "युवा महिलाएँ: 26.1%" · "हर 5 में 1" icons · Library/exam B-roll · Raat mein phone chalata ladka</div>
+
+<h2>8. Machine pe itna bharosa kyon? <small>(7:12 – 7:57)</small></h2>
+<div class="lines"><div class="ln">Ab sawaal yeh hai –</div><div class="ln">naujawan <b>insaan ke bajaay machine</b> se kyon pooch raha hai?</div></div>
+<div class="lines"><div class="ln">Pehli wajah – machine <b>judge nahi</b> karti.</div><div class="ln">Ghar pe bolo "naukri nahi lag rahi",</div><div class="ln">to taane milte hain.</div><div class="ln">Machine ko bolo, to woh pyaar se jawab deti hai.</div></div>
+<div class="lines"><div class="ln">Doosri wajah – machine <b>hamesha haazir</b> hai.</div><div class="ln">Raat ke do baje dost so raha hai,</div><div class="ln">ghar wale so rahe hain,</div><div class="ln">par phone jaag raha hai.</div></div>
+<div class="lines"><div class="ln">Teesri wajah – <b>akelapan</b>.</div><div class="ln">Bade shehar mein kamre mein akela ladka,</div><div class="ln">coaching mein akeli ladki,</div><div class="ln">kisi se baat karne wala nahi.</div></div>
+<div class="lines hook"><div class="ln">Sarkar ki mental health helpline <b>Tele-MANAS – 14416</b> pe</div><div class="ln">2022 se ab tak karib <b>47 lakh calls</b> aa chuki hain.</div><div class="ln">Yeh dikhata hai ki kitne log</div><div class="ln">kisi se <b>baat karna</b> chahte hain.</div></div>
+<div class="cue">Ladka akela kamre mein B-roll · Text: "Judge नहीं करती · हमेशा हाज़िर · अकेलापन" · Card: "Tele-MANAS 14416 · 47 लाख+ calls (Oct 2026)"</div>
+
+<h2>9. Machine jawab kaise deti hai? <small>(7:57 – 8:41)</small></h2>
+<div class="lines"><div class="ln">Ab samajhiye, yeh AI kaam kaise karta hai.</div><div class="ln">Yeh waisa hi hai jaisa <b>ChatGPT</b>.</div><div class="ln">Ise dher saari kitaabein aur jaankari padhai gayi hai,</div><div class="ln">aur yeh usi hisaab se <b>shabd jodkar</b> jawab banata hai.</div></div>
+<div class="lines"><div class="ln">Ise aapki zindagi ka <b>kuch nahi pata</b>.</div><div class="ln">Na aapki mehnat, na aapke haalaat.</div><div class="ln">Yeh aapki baat sunkar</div><div class="ln">sabse <b>"sahi lagne wala"</b> jawab deta hai.</div></div>
+<div class="lines"><div class="ln">Aap khud test kar ke dekhiye.</div><div class="ln">Ek hi sawaal, <b>do baar</b> poochiye –</div><div class="ln">kai baar <b>do alag jawab</b> milenge.</div><div class="ln">Kyunki yeh gyaan nahi, <b>andaaza</b> hai.</div></div>
+<div class="lines hook"><div class="ln">Aur yahin <b>khatra</b> hai.</div><div class="ln">Jo insaan pareshaan hai,</div><div class="ln">use aisa jawab chahiye jo use sukoon de.</div><div class="ln">Aur machine wahi dena seekh jaati hai –</div><div class="ln"><b>jo aapko sunna hai</b>.</div><div class="ln">Taaki aap agla sawaal bhi poochein…</div><div class="ln">aur agli baar bhi <b>paise</b> dein.</div></div>
+<div class="cue">AI/code B-roll · [DEMO optional: camera pe ek free AI chatbot se ek hi sawaal 2 baar poochho, dono jawab screen pe] · Card: "AI = शब्दों का अंदाज़ा, किस्मत का ज्ञान नहीं" · Loop graphic: सवाल → सुकून → पैसा → फिर सवाल</div>
+
+<h2>10. Aapka data kahan ja raha hai? <small>(8:41 – 9:45)</small></h2>
+<div class="lines"><div class="ln">Ab ek aur baat, jo koi nahi sochta.</div><div class="ln">Aap is app ko kya de rahe hain?</div><div class="ln">Apni <b>janam taareekh</b>, janam ki jagah, apna naam, phone number…</div><div class="ln">aur saath mein apne sabse <b>niji darr</b> –</div><div class="ln">shaadi toot rahi hai, karz hai, naukri ja rahi hai.</div><div class="ln">Yeh sab kisi company ke <b>server</b> pe ja raha hai.</div></div>
+<div class="lines"><div class="ln">Isi November mein <b>Astrotalk</b> ka app</div><div class="ln">Apple ke <b>App Store se hat gaya</b>.</div><div class="ln">Company ne kaha hai ki woh ise wapas laane pe kaam kar rahi hai.</div><div class="ln">Hatne ki <b>wajah abhi tak saamne nahi</b> aayi hai.</div></div>
+<div class="lines"><div class="ln">Main kisi company pe <b>ilzaam nahi</b> laga raha.</div><div class="ln">Lekin sawaal to banta hai –</div><div class="ln">aapki itni niji baatein <b>kahan rakhi</b> ja rahi hain,</div><div class="ln"><b>kaun padh</b> raha hai,</div><div class="ln">aur <b>kab tak</b> rakhi jaayengi?</div></div>
+<div class="lines"><div class="ln">Hamare desh mein data bachane ka kaanoon hai – <b>DPDP Act</b>.</div><div class="ln">Iske niyam <b>November 2025</b> mein aaye,</div><div class="ln">lekin poori tarah lagu hone mein <b>18 mahine</b> ka samay diya gaya hai –</div><div class="ln">yaani karib <b>May 2027</b> tak.</div></div>
+<div class="lines"><div class="ln">Aapne kabhi in apps ki <b>privacy policy</b> padhi hai?</div><div class="ln">Maine to kisi ko padhte nahi dekha.</div></div>
+<div class="cue">Data → server animation B-roll · Card: "4 Nov 2026: Astrotalk iOS app App Store से गायब · वजह साफ़ नहीं" · Card: "DPDP Rules: Nov 2025 → पूरी तरह लागू ~May 2027" · Lock/privacy B-roll · ⚠️ "data churata hai" MAT bolna (unverified)</div>
+
+<h2>11. Galat jawab nikla to zimmedaar kaun? <small>(9:45 – 10:53)</small></h2>
+<div class="lines"><div class="ln">Ab maan lijiye AI ne kisi se keh diya –</div><div class="ln"><b>"yeh rishta mat karo"</b></div><div class="ln">ya <b>"yeh business mat shuru karo"</b>.</div><div class="ln">Aur usne maan liya.</div><div class="ln">Baad mein pata chala jawab <b>galat</b> tha.</div></div>
+<div class="lines hook"><div class="ln">To zimmedaar kaun?</div><div class="ln"><b>Company? Machine?</b></div><div class="ln">Ya woh insaan khud?</div></div>
+<div class="lines"><div class="ln">Aaj hamare desh mein aise AI jawabon ke liye</div><div class="ln"><b>koi saaf niyam nahi</b> hai.</div><div class="ln">Na koi license, na koi jawabdehi.</div><div class="ln"><b>Doctor</b> galat dawa de to sawaal hota hai.</div><div class="ln"><b>Machine</b> galat bhavishya bata de to?</div></div>
+<div class="lines"><div class="ln">Ab dekhiye doosre desh kya kar rahe hain.</div><div class="ln"><b>Europe</b> ne AI ke liye poora kaanoon bana diya hai – <b>EU AI Act</b>.</div><div class="ln">Wahan <b>February 2025</b> se kuch AI kaam <b>seedhe ban</b> hain –</div><div class="ln">jaise aisa AI jo logon ki <b>kamzori ka fayda</b> uthaye,</div><div class="ln">unki umar, unki pareshaani ya unki <b>aarthik haalat</b> ka faayda uthakar</div><div class="ln">unhe kisi faisle ki taraf dhakele.</div><div class="ln">Aur kaanoon todne pe <b>7% tak global turnover</b> ka jurmana.</div></div>
+<div class="lines hook"><div class="ln">Hamare yahan sawaal yeh hai –</div><div class="ln">jo AI ek pareshaan naujawan ko</div><div class="ln">raat ke do baje <b>upaay bechta</b> hai,</div><div class="ln">kya woh bhi kisi ki <b>kamzori ka faayda</b> uthaana nahi hai?</div><div class="ln">Is par kam se kam <b>charcha</b> to honi chahiye.</div></div>
+<div class="cue">Card: "ज़िम्मेदार कौन? Company ❓ Machine ❓ आप ❓" · Gavel B-roll · SFX: glitch</div>
+
+<h2>12. Agar app use karte ho, to 5 savdhaniyan <small>(10:53 – 11:44)</small></h2>
+<div class="lines"><div class="ln">Ab agar aap yeh apps use karte ho,</div><div class="ln">ya ghar mein koi karta hai,</div><div class="ln">to yeh <b>paanch baatein</b> zaroor yaad rakhna.</div></div>
+<div class="lines"><div class="ln"><b>Pehli</b> – koi bhi app ho,</div><div class="ln"><b>OTP, bank ki detail ya password</b> kabhi chat mein mat daalo.</div><div class="ln">Khud Astrotalk ne bhi logon ko</div><div class="ln"><b>nakli apps aur anjaan links</b> se saavdhaan kiya hai.</div></div>
+<div class="lines"><div class="ln"><b>Doosri</b> – app install karte waqt <b>permissions</b> dekho.</div><div class="ln">Kundli ke liye aapke <b>contacts, photos aur location</b> ki zaroorat nahi hoti.</div></div>
+<div class="lines"><div class="ln"><b>Teesri</b> – wallet mein <b>ek limit</b> tay karo.</div><div class="ln">Mahine mein itne se zyada recharge nahi.</div><div class="ln">Kyunki darr mein insaan hisaab bhool jaata hai.</div></div>
+<div class="lines"><div class="ln"><b>Chauthi</b> – <b>bade faisle</b> – shaadi, naukri chhodna, business, ilaaj –</div><div class="ln">kabhi sirf app ke jawab pe mat lo.</div><div class="ln">Ghar walon se, jaankaar se, doctor se baat karo.</div></div>
+<div class="lines"><div class="ln"><b>Paanchvi</b> – kaam ho jaaye,</div><div class="ln">to <b>purani chat delete</b> karo,</div><div class="ln">aur zaroorat na ho to <b>account bhi</b>.</div></div>
+<div class="cue">Checklist card 1-5 (har point pe tick) · Phone permission screen (generic mock) · "OTP ❌" · "Limit ₹___" · SFX: tick</div>
+
+<h2>13. AI se bhavishya poochho mat, banao – 5 tareeke <small>(11:44 – 12:46)</small></h2>
+<div class="lines hook"><div class="ln">Ab sabse kaam ki baat.</div><div class="ln">Wahi AI, jisse aap kismat pooch rahe ho,</div><div class="ln">usi se aap apni <b>kismat bana</b> bhi sakte ho.</div><div class="ln">Paanch tareeke batata hoon.</div></div>
+<div class="lines"><div class="ln"><b>Pehla – Resume.</b></div><div class="ln">AI se kaho, "meri padhai aur kaam ke hisaab se ek achha resume bana do".</div><div class="ln">Phir use apne haath se theek karo.</div></div>
+<div class="lines"><div class="ln"><b>Doosra – Interview ki practice.</b></div><div class="ln">AI se kaho, "mera interview lo".</div><div class="ln">Woh sawaal poochega, aap jawab doge,</div><div class="ln">aur woh bataayega kahan kamzor ho.</div></div>
+<div class="lines"><div class="ln"><b>Teesra – Nayi skill.</b></div><div class="ln">Excel, coding, design, digital marketing –</div><div class="ln">AI se roz <b>ek ghanta</b> seekho.</div><div class="ln">Ek saal mein aap woh insaan ban jaoge jiski company ko zaroorat hai.</div></div>
+<div class="lines"><div class="ln"><b>Chautha – Padhai ke doubt.</b></div><div class="ln">Exam ki taiyaari mein jo samajh na aaye,</div><div class="ln">AI se aasaan bhasha mein poochho.</div><div class="ln">Lekin <b>jawab kitaab se zaroor milao</b>.</div></div>
+<div class="lines"><div class="ln"><b>Paanchwa – English aur baatcheet.</b></div><div class="ln">AI ke saath roz 10 minute English mein baat karo.</div><div class="ln">Na koi hansega, na koi judge karega.</div></div>
+<div class="lines hook"><div class="ln">Kismat batane wale AI ko aap <b>paise</b> dete ho.</div><div class="ln">Kismat banane wala AI aapko <b>free</b> mein mil raha hai.</div></div>
+<div class="cue">Har tareeke pe number card: 1 Resume · 2 Interview · 3 Skill · 4 Doubt · 5 English · Laptop pe padhta ladka/ladki B-roll · Text: "भविष्य पूछो मत… बनाओ" · SFX: tick har point pe</div>
+
+<h2>14. Meri raay <small>(12:46 – 13:27)</small></h2>
+<div class="lines"><div class="ln">Dekhiye, <b>aastha</b> har kisi ka niji maamla hai.</div><div class="ln">Main kisi ki aastha pe sawaal nahi utha raha.</div><div class="ln">Lekin <b>aastha aur dhandhe mein fark</b> hai.</div><div class="ln">Jab koi company aapki <b>pareshaani ko hi</b></div><div class="ln">apna <b>sabse bada bazaar</b> bana le…</div><div class="ln">to saavdhaan rehna zaroori hai.</div></div>
+<div class="lines hook"><div class="ln">Meri raay mein naujawan ko</div><div class="ln"><b>machine se kismat</b> poochne ki nahi,</div><div class="ln"><b>system se jawab</b> maangne ki zaroorat hai –</div><div class="ln">naukri kahan hai,</div><div class="ln">paper kyon leak hua,</div><div class="ln">result kab aayega.</div></div>
+<div class="lines"><div class="ln">Aur agar dil pareshaan hai,</div><div class="ln">to kisi <b>apne</b> se baat kijiye.</div><div class="ln">Maa-baap se, dost se.</div><div class="ln">Woh AI se behtar samjhenge.</div><div class="ln">Aur zaroorat ho, to <b>14416</b> pe call kijiye,</div><div class="ln">ya kisi counsellor ya doctor se baat kijiye.</div><div class="ln">Isme koi sharm nahi.</div></div>
+<div class="cue">Family/doston ki baatcheet B-roll · Card: "Tele-MANAS 14416 (free, 24x7)" · Card: "किस्मत मशीन से नहीं, मेहनत और सवालों से बदलती है"</div>
+
+<h2>15. Sawaal + END <small>(13:27 – 13:41)</small></h2>
+<div class="lines hook"><div class="ln">Ab aap bataiye –</div><div class="ln">kya aapne kabhi <b>AI se apna bhavishya</b> poochha hai?</div><div class="ln">Aur kya us par <b>bharosa</b> kiya?</div></div>
+<div class="lines"><div class="ln"><b>Comment</b> mein zaroor likhiye.</div><div class="ln">Aisi hi seedhi aur sachchi baaton ke liye</div><div class="ln">channel ko <b>subscribe</b> kijiye.</div><div class="ln">Main aapka dost <b>Rohit</b>.</div></div>
+<div class="cue">Subscribe animation · end screen</div>
+
+<h2>Sources <small>(25 Nov 2026)</small></h2>
+<div class="cue">AstroSage aankde: IT Voice (company press release, 25 Nov 2026) · Astrotalk revenue/store/App Store: MediaNama 25 Nov 2026 (investor-cited) · JioAstro, unicorn, online market $390M→$2.32B (MarkNtel): Inc42 · PLFS Jul–Sep 2026: Business Standard 10 Nov 2026 · US Big Tech ~$700B, Stargate $500B, China $139B (Rhodium): Futurum / BCG / FourWeekMBA – anumaan hain, "karib" bolna · IndiaAI ₹10,372 Cr, 38,231 GPU: Lok Sabha reply Mar 2026 · DPDP Rules 14 Nov 2025, 18 mahine: PIB · Tele-MANAS 47.75 lakh calls (Oct 2026): Health Ministry</div>
+</main></div>
+<div id="tip">Full screen ke liye: neeche <b>Share ⬆︎</b> dabao → <b>Add to Home Screen</b>. Phir Home Screen par <b>Script</b> icon se kholo.</div>
+<div class="mode"><button id="mRemote">Remote</button><button id="mVoice">🎙 Voice</button><span id="micst"></span></div>
+<div class="bar">
+  <button id="dn" aria-label="Akshar chhote karo">A−</button>
+  <button id="up" aria-label="Akshar bade karo">A+</button>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, size=null;
+  try{ size=parseInt(localStorage.getItem('fs'),10)||null; }catch(e){}
+  function apply(){ if(size) root.style.setProperty('--fs', size+'px'); }
+  function cur(){ return size || parseInt(getComputedStyle(root).getPropertyValue('--fs'),10) || 30; }
+  function set(n){ size=Math.max(18,Math.min(56,n)); apply(); try{localStorage.setItem('fs',size);}catch(e){} }
+  apply();
+  document.getElementById('up').onclick=function(){ set(cur()+4); };
+  document.getElementById('dn').onclick=function(){ set(cur()-4); };
+  // opened in Safari (not from the Home Screen icon): show how to get full screen, for a few seconds
+  var standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(!standalone && /iPhone|iPad/.test(navigator.userAgent)){ var t=document.getElementById('tip'); t.style.display='block'; setTimeout(function(){ t.style.display='none'; },8000); t.onclick=function(){ t.style.display='none'; }; }
+})();
+// Remote: each press moves the page up a little (about 2 text lines), slowly — never a whole page
+(function(){
+  // The page itself can not scroll: the script only moves when this code moves it.
+  var vp=document.getElementById('vp'), M=vp.querySelector('main');
+  var busy=0, y=0, target=null, anim=0;
+  function lineH(){ return parseFloat(getComputedStyle(document.body).fontSize)*1.65; }
+  function maxY(){ return Math.max(0,M.offsetHeight-vp.clientHeight*0.5); }
+  function setY(v){ y=Math.max(0,Math.min(maxY(),v)); M.style.transform='translateY('+(-y)+'px)'; try{ localStorage.setItem('sy',Math.round(y)); }catch(e){} }
+  function step(d){
+    animTo((target===null?y:target)+d*Math.round(lineH()*2));
+    if(window.__voiceSync) setTimeout(window.__voiceSync,650);
+  }
+  function animTo(to){
+    to=Math.max(0,Math.min(maxY(),to));
+    target=to;
+    var start=y, dist=to-start, t0=performance.now(), dur=want?320:600;
+    cancelAnimationFrame(anim);
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      setY(start+dist*e);
+      if(p<1) anim=requestAnimationFrame(tick); else target=null;
+    })(t0);
+  }
+  window.addEventListener('scroll',function(){ if(window.pageYOffset) window.scrollTo(0,0); });
+  var NEXT=['ArrowDown','ArrowRight','PageDown',' ','Enter','MediaTrackNext','MediaPlayPause'];
+  var PREV=['ArrowUp','ArrowLeft','PageUp','Backspace','MediaTrackPrevious'];
+  document.addEventListener('keydown',function(e){
+    var now=Date.now();
+    var kc=e.keyCode||e.which, isN=NEXT.indexOf(e.key)>-1||NEXT.indexOf(e.code)>-1||[34,40,39,32,13,176,179].indexOf(kc)>-1,
+        isP=PREV.indexOf(e.key)>-1||PREV.indexOf(e.code)>-1||[33,38,37,8,177].indexOf(kc)>-1;
+    if(isN){ e.preventDefault(); if(now-busy<300) return; busy=now; step(1); }
+    else if(isP){ e.preventDefault(); if(now-busy<300) return; busy=now; step(-1); }
+  });
+  var wAt=0, ty=null;
+  // take keyboard focus so a Bluetooth remote's keys reach this page
+  document.body.setAttribute('tabindex','-1'); try{ window.focus(); document.body.focus({preventScroll:true}); }catch(e){}
+  document.addEventListener('mousedown',function(){ try{ document.body.focus({preventScroll:true}); }catch(e){} });
+  window.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var t=Date.now(); if(t-wAt<600||Math.abs(e.deltaY)<4) return; wAt=t; step(e.deltaY>0?1:-1);
+  },{passive:false});
+  // swipe (finger, or a remote that sends swipes): any swipe, short or long, = one small step
+  window.addEventListener('touchstart',function(e){ if(e.target.closest('.bar,.mode')) return; ty=e.touches[0].clientY; try{ document.body.focus({preventScroll:true}); }catch(_){} },{passive:true});
+  window.addEventListener('touchmove',function(e){ if(ty!==null) e.preventDefault(); },{passive:false});
+  window.addEventListener('touchend',function(e){
+    if(ty===null) return; var dy=e.changedTouches[0].clientY-ty; ty=null;
+    var now=Date.now(); if(Math.abs(dy)<25||now-busy<300) return; busy=now; step(dy<0?1:-1);
+  },{passive:true});
+  // ---------- VOICE mode: listens, and when a line is spoken the next line moves up under the camera ----------
+  var V={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऋ':'ri','ऑ':'o'};
+  var C={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l'};
+  var MT={'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ृ':'ri','ॉ':'o','ॅ':'e'};
+  var NUK={'क':'k','ख':'kh','ग':'g','ज':'z','ड':'r','ढ':'rh','फ':'f'};
+  function devToLatin(str){ var out='',ch=Array.from(str.normalize('NFC'));
+    for(var i=0;i<ch.length;i++){ var c=ch[i],n=ch[i+1];
+      if(V[c]){out+=V[c];continue}
+      if(C[c]){ var b=C[c]; if(n==='़'){b=NUK[c]||b;i++} var nn=ch[i+1]; out+=b;
+        if(nn==='्'){i++;continue} if(MT[nn]){out+=MT[nn];i++;continue} out+='a';continue }
+      if(c==='ं'||c==='ँ'){out+='n';continue} if(c==='ः'){out+='h';continue} if(MT[c]){out+=MT[c];continue} out+=c; }
+    return out; }
+  function key(w){ w=w.replace(/[०-९]/g,function(d){return '०१२३४५६७८९'.indexOf(d)}).toLowerCase();
+    if(/[ऀ-ॿ]/.test(w)) w=devToLatin(w); var s=w.replace(/[^a-z0-9]/g,''); if(!s) return '';
+    s=s.replace(/ph/g,'f').replace(/w/g,'v').replace(/z/g,'j').replace(/q/g,'k').replace(/x/g,'ks').replace(/ck/g,'k').replace(/c(?!h)/g,'k').replace(/sh/g,'s').replace(/([kgcjtdpbr])h/g,'$1');
+    var f=s[0], r=s.slice(1).replace(/[aeiouy]/g,''); s=(/[aeiou]/.test(f)?'a':f)+r; return s.replace(/(.)\1+/g,'$1'); }
+  function lev(a,b){ if(a===b) return 0; var m=a.length,n=b.length; if(!m||!n) return m||n; var p=[],j,i; for(j=0;j<=n;j++)p[j]=j;
+    for(i=1;i<=m;i++){ var q=[i]; for(j=1;j<=n;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q } return p[n]; }
+  function same(a,b){ if(!a||!b) return false; if(a===b) return true; var L=Math.max(a.length,b.length); if(L<=2) return false; return lev(a,b)<=(L>=6?2:1); }
+  // the spoken lines and their words (screen-cue boxes and headings are not read)
+  var LN=[].slice.call(document.querySelectorAll('.lines .ln')), W=[], LS=[];
+  LN.forEach(function(el,li){ var st=W.length; el.textContent.split(/\s+/).forEach(function(t){ var k=key(t); if(k) W.push({k:k,line:li}); }); LS.push({start:st,end:W.length}); });
+  var pos=0, cur=0, heard=0, lastCount=0, silence=null, rec=null, want=false;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var micst=document.getElementById('micst');
+  function topOf(li){ return LN[li].offsetTop-parseFloat(getComputedStyle(M).paddingTop)-2; }
+  function showLine(li){ cur=li; heard=0; animTo(topOf(li)); }
+  function nextLine(){ if(cur<LN.length-1){ pos=LS[cur+1].start; showLine(cur+1); } }
+  function setPos(p){ pos=Math.max(0,Math.min(W.length,p)); var li=pos<W.length?W[pos].line:LN.length-1;
+    // fast talkers: only the last word of the line is left -> already bring up the next line
+    if(li===cur&&LS[cur]&&LS[cur].end-LS[cur].start>=4&&LS[cur].end-pos<=1) li=Math.min(LN.length-1,cur+1), pos=LS[li].start;
+    // the line just finished: bring the next one up to the camera
+    if(li!==cur){ showLine(li); } }
+  function firstVisible(){ var top=y+parseFloat(getComputedStyle(M).paddingTop)-4; for(var k=0;k<LN.length;k++){ if(LN[k].offsetTop+LN[k].offsetHeight*0.5>=top) return k; } return 0; }
+  window.__voiceSync=function(){ if(!want) return; var li=firstVisible(); cur=li; pos=LS[li].start; heard=0; };
+  function matchTail(tail){ if(!tail.length) return; var last=tail[tail.length-1], best=-1, bs=0;
+    var from=Math.max(0,pos-2), to=Math.min(W.length-1,pos+18);
+    for(var j=from;j<=to;j++){ if(!same(last,W[j].k)) continue;
+      var sc=1,ti=tail.length-2,wi=j-1,sk=0;
+      while(ti>=0&&wi>=0&&sc<6){ if(same(tail[ti],W[wi].k)){sc++;ti--;wi--} else if(sk<2&&ti>0&&same(tail[ti-1],W[wi].k)){ti--;sk++} else if(sk<2&&wi>0&&same(tail[ti],W[wi-1].k)){wi--;sk++} else break; }
+      var jump=j-pos, need=jump<=2?1:jump<=8?2:3;
+      if(sc>=need&&(sc>bs||(sc===bs&&Math.abs(jump)<Math.abs(best-pos)))){best=j;bs=sc} }
+    if(best>=pos-1&&best+1>pos) setPos(best+1); }
+  function onWords(text,fin){ var all=text.split(/\s+/).filter(Boolean), d=all.length-lastCount; if(d>0) heard+=d; lastCount=Math.max(lastCount,all.length);
+    micst.textContent=all.slice(-4).join(' ');
+    matchTail(all.slice(-6).map(key).filter(Boolean));
+    clearTimeout(silence); silence=setTimeout(lineCheck, fin?150:700); }
+  // spoke roughly the whole line, even with some wrong words: move on when you pause
+  function lineCheck(){ var L=LS[cur]; if(!L) return; var len=Math.max(1,L.end-L.start);
+    if(L.end-pos<=2||(pos-L.start)/len>=0.6||heard>=Math.max(2,Math.ceil(len*0.7))) nextLine(); }
+  function setMic(on,msg){ micst.classList.toggle('live',on); micst.textContent=msg||(on?'Sun raha hai…':''); }
+  function startRec(){
+    if(!SR){ setMic(false,'Voice yahan nahi chalta'); return; }
+    want=true; window.__voiceSync();
+    if(!rec){ rec=new SR(); rec.lang='hi-IN'; rec.continuous=true; rec.interimResults=true;
+      rec.onstart=function(){ lastCount=0; setMic(true); };
+      rec.onresult=function(e){ var t='',fin=false; for(var i=0;i<e.results.length;i++){ t+=e.results[i][0].transcript+' '; if(i===e.results.length-1) fin=e.results[i].isFinal; } onWords(t.trim(),fin); };
+      rec.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ want=false; setMic(false,'Mic ki permission do'); } };
+      rec.onend=function(){ lastCount=0; if(want) setTimeout(function(){ try{rec.start()}catch(_){} },150); else setMic(false); };
+    }
+    try{ rec.start(); }catch(_){}
+  }
+  function stopRec(){ want=false; clearTimeout(silence); try{ rec&&rec.stop(); }catch(_){} setMic(false); }
+  var bR=document.getElementById('mRemote'), bV=document.getElementById('mVoice');
+  function setMode(m,start){ bR.classList.toggle('on',m==='remote'); bV.classList.toggle('on',m==='voice'); try{ localStorage.setItem('mode',m); }catch(_){}
+    if(m==='voice'){ if(start) startRec(); else setMic(false,'Tap karo, mic shuru'); } else stopRec(); }
+  bR.onclick=function(){ setMode('remote'); };
+  bV.onclick=function(){ setMode('voice',true); };
+  var savedMode='remote'; try{ savedMode=localStorage.getItem('mode')||'remote'; }catch(_){}
+  setMode(savedMode,false);
+  // voice mode saved from last time: the mic needs one tap to start (browser rule)
+  document.addEventListener('touchend',function(){ if(savedMode==='voice'&&bV.classList.contains('on')&&!want) startRec(); },{once:true});
+  document.addEventListener('click',function(e){ if(bV.classList.contains('on')&&!want&&!e.target.closest('.mode')) startRec(); });
+  window.__vt={feed:onWords,state:function(){return {pos:pos,cur:cur,y:y,want:want}},startRec:startRec,setMode:setMode,lineCheck:lineCheck};
+  // reopen at the same place you left
+  try{ var s=parseInt(localStorage.getItem('sy'),10); if(s>0) setY(s); }catch(e){}
+  // keep the screen awake while reading
+  // keep the screen on (voice mode has no button presses, so iPhone would lock the screen)
+  var lock=null, vid=document.createElement('video');
+  vid.src='awake.mp4'; vid.muted=true; vid.loop=true; vid.setAttribute('playsinline',''); vid.setAttribute('muted','');
+  vid.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+  document.body.appendChild(vid);
+  function awake(){
+    try{ if(navigator.wakeLock&&!lock){ navigator.wakeLock.request('screen').then(function(l){ lock=l; l.addEventListener('release',function(){ lock=null; }); }).catch(function(){}); } }catch(e){}
+    if(vid.paused){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  }
+  awake();
+  ['touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev,awake,true); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) awake(); });
+  setInterval(function(){ if(!document.hidden) awake(); },15000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Script">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="manifest" href="script-manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>China में 3000 सांसद, India में 850? सीटें बढ़ीं तो नेता टमाटर-प्याज़ की तरह मिलेंगे!</title>
+<style>
+:root{
+  --bg:#fbf8f2; --ink:#1c1a17; --muted:#6b645a; --accent:#c2410c; --cue-bg:#eef3ff; --cue-ink:#1e3a8a;
+  --hook-bg:#fff1e6; --line:#e4ddd0; --fs:30px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130f; --ink:#f3efe7; --muted:#a69d8f; --accent:#fb923c; --cue-bg:#1b2440; --cue-ink:#a9c1ff;
+    --hook-bg:#2a1d12; --line:#332e26;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --ink:#f3efe7; --muted:#a69d8f; --accent:#fb923c; --cue-bg:#1b2440; --cue-ink:#a9c1ff;
+  --hook-bg:#2a1d12; --line:#332e26;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs);line-height:1.65}
+main{max-width:900px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 2px) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+h1{font-size:1.5em;line-height:1.25;margin:.2em 0 .3em}
+.sub{color:var(--muted);font-size:.7em;margin-bottom:1.2em}
+h2{font-size:1.05em;color:var(--accent);margin:1.8em 0 .4em;padding-top:.6em;border-top:2px solid var(--line)}
+h2 small{color:var(--muted);font-weight:500;font-size:.7em;margin-left:.3em}
+p{margin:.5em 0}
+b{color:var(--accent)}
+.cue{background:var(--cue-bg);color:var(--cue-ink);font-size:.72em;line-height:1.45;padding:.5em .8em;border-radius:10px;margin:.6em 0}
+.cue::before{content:"🎬 SCREEN PE: ";font-weight:700}
+.hook{background:var(--hook-bg);padding:.6em .9em;border-radius:12px;border-left:6px solid var(--accent)}
+.bar{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
+.bar button{font-size:20px;min-width:52px;height:52px;border-radius:26px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media (max-width:600px){:root{--fs:24px}}
+.lines{margin:.9em 0}.lines .ln{padding:.18em 0;border-bottom:1px dashed var(--line)}.lines .ln:last-child{border-bottom:none}
+.lines.hook{padding:.6em .9em}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+#vp{position:fixed;inset:0;overflow:hidden;touch-action:none}
+#vp main{will-change:transform}
+.mode{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:5;align-items:center}
+.mode button{display:none!important;font:600 15px system-ui,-apple-system,sans-serif;height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mode button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#micst{font:500 12px system-ui,sans-serif;color:var(--muted);max-width:28vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#micst.live{color:#16a34a}
+#tip{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#1c1a17;color:#fff;font-size:15px;line-height:1.4;padding:12px 14px;border-radius:12px;z-index:6;display:none}
+#tip b{color:#fb923c}
+</style>
+</head>
+<body>
+<div id="vp"><main>
+<h1>China में 3000 सांसद, India में 850? सीटें बढ़ीं तो नेता टमाटर-प्याज़ की तरह मिलेंगे!</h1>
+<div class="sub">Rohit Parashar · Video Script · Lagbhag 11–12 minute raw → cut + 1.15x ke baad ~9–10 minute · 1 Dec 2026<br>Neeli boxes sirf editing ke liye hain, bolni nahi hain. Vote ka nateeja aa gaya ho to Section 2 ke baad apni taraf se ek line bol dena. 815 aur 2000 naye MLA wale number <b>andaaza</b> hain – "lagbhag" hi bolna.</div>
+
+<h2>1. HOOK <small>(0:00 – 1:10)</small></h2>
+<div class="lines hook"><div class="ln">Ek desh ki sansad mein lagbhag <b>3000 sansad</b> baithte hain.</div><div class="ln">Duniya ki sabse badi sansad.</div></div>
+<div class="lines"><div class="ln">2018 mein wahan ek vote hua –</div><div class="ln">ki neta ji jitni baar chahein, utni baar raja ban sakte hain.</div><div class="ln">Koi time limit nahi.</div></div>
+<div class="lines hook"><div class="ln">Nateeja aaya –</div><div class="ln"><b>2958 haan.</b></div><div class="ln"><b>Sirf 2 naa.</b></div></div>
+<div class="lines"><div class="ln">Wo desh hai <b>China</b>,</div><div class="ln">aur wo neta hain <b>Xi Jinping.</b></div></div>
+<div class="lines"><div class="ln">Ab doosra desh dekho.</div><div class="ln">Isi saal April mein wahan ki sarkar ek bada bill laayi,</div><div class="ln">aur bill <b>54 vote se gir gaya.</b></div><div class="ln">Sarkar ka apna bill – sansad mein fail.</div></div>
+<div class="lines hook"><div class="ln">Wo desh hai – <b>hamara India.</b></div></div>
+<div class="lines"><div class="ln">Aur ab wahi bill phir aaya hai.</div><div class="ln">Lok Sabha <b>543 se badh ke lagbhag 815</b> ho sakti hai,</div><div class="ln">aur kanoon mein limit rakhi gayi hai – <b>850.</b></div></div>
+<div class="lines"><div class="ln">To kya hum bhi China ki tarah</div><div class="ln"><b>bheed wali sansad</b> bana rahe hain?</div><div class="ln">Aur sabse mazedaar sawaal –</div><div class="ln">aapke mohalle ke wo <b>bhaiya ji</b>,</div><div class="ln">jinke poster har tyohaar pe lagte hain par ticket kabhi nahi mila –</div><div class="ln">kya ab unki <b>lottery</b> lagne wali hai?</div></div>
+<div class="lines"><div class="ln">Main Rohit Parashar,</div><div class="ln">aaj sab kuch seedhi bhasha mein samjhaunga.</div><div class="ln">Video end tak dekhna, aakhri baat sabse zaroori hai.</div></div>
+<div class="cue">Cold open: China NPC hall ka wide shot (3000 log) · text "2958 – 2" bada · phir cut Lok Sabha B-roll · laal stamp "April 2026: 54 वोट से FAIL" · last text: "543 → 850?"</div>
+
+<h2>2. Aaj Parliament mein kya hua <small>(1:10 – 2:40)</small></h2>
+<div class="lines"><div class="ln">Pehle seedha samjho ki chal kya raha hai.</div></div>
+<div class="lines"><div class="ln">30 November ko sarkar ne Lok Sabha mein do bill rakhe –</div><div class="ln"><b>Delimitation Bill</b>, aur ek <b>Samvidhan Sanshodhan Bill.</b></div></div>
+<div class="lines"><div class="ln">Delimitation matlab – seaton ka bantwara dobara karna,</div><div class="ln">aur har ilaake ki seema nayi kheenchna.</div></div>
+<div class="lines hook"><div class="ln">Plan kya hai?</div><div class="ln">Har state ki Lok Sabha seats <b>50% badhengi.</b></div><div class="ln">Aur ye bantwara <b>2051 tak</b> freeze rahega.</div></div>
+<div class="lines"><div class="ln">Matlab UP ki 80 seats ho sakti hain lagbhag <b>120.</b></div><div class="ln">Bihar ki 40 se <b>60.</b></div><div class="ln">Rajasthan ki 25 se lagbhag <b>37-38.</b></div></div>
+<div class="lines"><div class="ln">Saath mein mahilaon ke liye <b>33% aarakshan</b> lagoo karne ka raasta bhi isi se khulega.</div></div>
+<div class="lines hook"><div class="ln">April mein yahi bill aaya tha –</div><div class="ln"><b>298 haan, 230 naa.</b></div><div class="ln">Samvidhan badalne ke liye do-tihai chahiye tha,</div><div class="ln">aur sarkar <b>54 vote</b> peeche reh gayi.</div></div>
+<div class="lines"><div class="ln">Aur 1 December ko Lok Sabha mein phir iska <b>faisla</b> hona tha.</div></div>
+<div class="lines hook"><div class="ln">Bill pass ho ya phir gire –</div><div class="ln">ek sawaal <b>har haal mein</b> bacha rehta hai.</div><div class="ln">Aur wahi sawaal aaj main aapse karunga.</div></div>
+<div class="cue">Graphic: "543 → ~815 (limit 850)" · India map pe UP 80→120, Bihar 40→60, Rajasthan 25→37 · April vote meter 298/352 laal · aaj ke vote ka headline screenshot</div>
+
+<h2>3. China ki sansad: 3000 log, ek awaaz <small>(2:40 – 4:40)</small></h2>
+<div class="lines"><div class="ln">Ab chalte hain China.</div><div class="ln">China ki sansad ka naam hai – <b>National People's Congress.</b></div><div class="ln">Isme lagbhag <b>3000 sadasya</b> hain.</div></div>
+<div class="lines"><div class="ln">Ab aap sochoge – wah, 3000 log!</div><div class="ln">Matlab har ilaake ki awaaz Beijing tak pahunchti hogi.</div></div>
+<div class="lines hook"><div class="ln">Nahi dosto.</div><div class="ln">Ye sansad saal mein sirf <b>do hafte</b> ke liye baithti hai.</div></div>
+<div class="lines"><div class="ln">Aur wahan bahas nahi hoti,</div><div class="ln"><b>taaliyan</b> bajti hain.</div><div class="ln">Faisla pehle hi party ke upar wale kamre mein ho chuka hota hai,</div><div class="ln">sansad ka kaam bas us pe <b>mohar lagana</b> hai.</div><div class="ln">Isliye duniya ise <b>"rubber stamp"</b> sansad kehti hai.</div></div>
+<div class="lines"><div class="ln">Wahan chunav bhi aise nahi hote jaise hamare yahan.</div><div class="ln">Ek hi party hai – <b>Communist Party.</b></div><div class="ln">Na koi opposition, na koi rally, na koi EVM ki line.</div></div>
+<div class="lines hook"><div class="ln">Ab socho –</div><div class="ln">hamare yahan ek ward member ke chunav mein bhi</div><div class="ln">mohalle mein <b>do gut</b> ban jaate hain.</div><div class="ln">Aur wahan 3000 log ek saath bolte hain – <b>"haan ji."</b></div></div>
+<div class="lines"><div class="ln">To yaad rakhna –</div><div class="ln">sansad mein <b>kursiyaan zyada</b> hone se</div><div class="ln">janta ki <b>awaaz zyada</b> nahi ho jaati.</div><div class="ln">Asli baat hai – kursi pe baitha aadmi <b>"naa"</b> bol sakta hai ya nahi.</div></div>
+<div class="cue">B-roll: Beijing Great Hall of the People, laal kaaleen, ek saath haath uthate delegates · text "साल में सिर्फ 2 हफ्ते" · "RUBBER STAMP" ka thappa animation · contrast: Lok Sabha mein hungama ka B-roll</div>
+
+<h2>4. Xi Jinping vs Modi <small>(4:40 – 6:20)</small></h2>
+<div class="lines"><div class="ln">Ab do netaon ki baat.</div></div>
+<div class="lines"><div class="ln"><b>Xi Jinping</b> 2013 se China ke President hain.</div><div class="ln">Pehle wahan niyam tha – do term, bas.</div><div class="ln">2018 mein niyam hi hata diya.</div><div class="ln">Aur 2023 mein teesri baar President bane.</div><div class="ln">Us vote mein ek bhi "naa" nahi aaya.</div></div>
+<div class="lines hook"><div class="ln">Matlab Xi ji ki kursi ki koi <b>expiry date nahi.</b></div></div>
+<div class="lines"><div class="ln">Ab <b>Modi ji</b> ko dekho.</div><div class="ln">Teesri baar PM hain,</div><div class="ln">par har paanch saal mein <b>janta ke saamne</b> jaana padta hai.</div><div class="ln">2024 mein BJP akele bahumat se peeche reh gayi,</div><div class="ln">aur sarkar chalane ke liye saathi dalon ka saath lena pada.</div></div>
+<div class="lines"><div class="ln">Aur samvidhan badalna ho –</div><div class="ln">to opposition ke darwaze pe bhi jaana padta hai.</div><div class="ln">April mein nahi maane, to bill gir gaya.</div></div>
+<div class="lines hook"><div class="ln">Yahi farak hai.</div><div class="ln">China mein neta <b>janta ko</b> samjhata hai.</div><div class="ln">India mein janta <b>neta ko</b> samjhati hai.</div></div>
+<div class="lines"><div class="ln">China ka system <b>tez</b> hai –</div><div class="ln">sadak banani hai, bana do, koi sawaal nahi.</div><div class="ln">India ka system <b>dheema</b> hai –</div><div class="ln">par yahan aap sawaal pooch sakte ho,</div><div class="ln">aur paanch saal baad hisaab bhi le sakte ho.</div></div>
+<div class="cue">Split screen: Xi (laal background) "2013 → No Limit" · Modi (kesariya) "2014 · 2019 · 2024 – har baar chunav" · text: "चीन में नेता जनता को समझाता है, भारत में जनता नेता को"</div>
+
+<h2>5. Pados ka haal: kaun kaise chala raha hai <small>(6:20 – 8:40)</small></h2>
+<div class="lines"><div class="ln">Ab zara pados mein jhaank ke dekhte hain.</div><div class="ln">Kyunki ghar kitna bhi achha ho,</div><div class="ln">pados mein aag lagi ho to dhuaan aapke ghar bhi aata hai.</div></div>
+<div class="lines hook"><div class="ln"><b>Pakistan</b> – naam ke liye PM hain <b>Shehbaz Sharif.</b></div><div class="ln">Par asli remote hai <b>Field Marshal Asim Munir</b> ke haath mein.</div><div class="ln">Wahan sarkar badalti hai, <b>fauj nahi badalti.</b></div></div>
+<div class="lines"><div class="ln"><b>Bangladesh</b> – 2024 mein chhatron ke andolan ke baad Sheikh Hasina ko desh chhodna pada.</div><div class="ln">February 2026 ke chunav mein <b>BNP</b> jeeti,</div><div class="ln">aur <b>Tarique Rahman</b> PM bane – 17 saal videsh mein rehne ke baad.</div></div>
+<div class="lines hook"><div class="ln"><b>Nepal</b> – 2025 mein Gen Z ke bachche sadak pe utre, sarkar gir gayi.</div><div class="ln">Aur March 2026 mein PM bane – <b>Balen Shah.</b></div><div class="ln">Ek purane rapper, Kathmandu ke mayor reh chuke.</div></div>
+<div class="lines"><div class="ln">Socho – jo ladka kal tak gaane gaata tha,</div><div class="ln">aaj poora desh chala raha hai.</div></div>
+<div class="lines"><div class="ln"><b>Myanmar</b> – 2021 mein fauj ne sarkar palat di thi.</div><div class="ln">Aur jisne palti – wahi general <b>Min Aung Hlaing</b></div><div class="ln">April 2026 mein <b>President</b> ban gaye.</div><div class="ln">Vardi utaari, kurta pehna, kursi wahi.</div></div>
+<div class="lines"><div class="ln"><b>Afghanistan</b> – Taliban, koi chunav nahi.</div><div class="ln"><b>Sri Lanka</b> – 2022 mein janta ne President ke ghar mein ghus ke swimming pool mein dubki lagayi thi,</div><div class="ln">aaj wahan <b>Anura Kumara Dissanayake</b> ki sarkar hai.</div><div class="ln"><b>Maldives</b> – Muizzu sahab ne "India Out" se shuru kiya, ab rishte sudhaar rahe hain.</div></div>
+<div class="lines hook"><div class="ln">Ab ye list dobara dekho.</div><div class="ln">Kahin <b>fauj</b>, kahin <b>Taliban</b>, kahin <b>andolan se gira</b> raja.</div><div class="ln">Aur beech mein India –</div><div class="ln">jahan 1952 se aaj tak <b>vote se</b> sarkar badalti aayi hai.</div></div>
+<div class="lines"><div class="ln">Isliye India ka asli muqabla Pakistan ya Bangladesh se nahi hai.</div><div class="ln">Asli muqabla hai <b>China</b> se –</div><div class="ln">economy mein, fauj mein, aur pados mein kiska asar zyada hai.</div></div>
+<div class="cue">MAIN GRAPHIC: South Asia ka map, har desh pe icon – 🪖 Pakistan (fauj) · 🗳️ Bangladesh (Tarique Rahman, Feb 2026) · 🎤 Nepal (Balen Shah, Mar 2026) · 🪖➡️👔 Myanmar (Min Aung Hlaing, Apr 2026) · 🏴 Afghanistan (Taliban) · Sri Lanka (AKD) · Maldives (Muizzu) · India beech mein hara "1952 से वोट से सरकार"</div>
+
+<h2>6. Mohalle ke bhaiya ji ki lottery <small>(8:40 – 10:40)</small></h2>
+<div class="lines"><div class="ln">Ab aate hain asli masale pe.</div><div class="ln">Jo baat koi news channel nahi bata raha.</div></div>
+<div class="lines hook"><div class="ln">Seats badhengi to kya hoga?</div><div class="ln"><b>Neta badhenge.</b></div></div>
+<div class="lines"><div class="ln">Lok Sabha mein lagbhag <b>270 naye MP.</b></div><div class="ln">Aur reports ke mutabik Vidhan Sabhaon mein bhi 50% badhotri ki baat hai.</div><div class="ln">Abhi poore desh mein lagbhag <b>4100 MLA</b> hain.</div><div class="ln">50% badhe – to lagbhag <b>2000 naye MLA.</b></div></div>
+<div class="lines hook"><div class="ln">Matlab ab neta <b>tamatar-pyaz</b> ki tarah</div><div class="ln">har mandi mein bikhre mile to hairan mat hona.</div></div>
+<div class="lines"><div class="ln">Aapke mohalle mein ek bhaiya ji hain na?</div><div class="ln">Safed kurta, gale mein gamchha,</div><div class="ln">gaadi pe party ka jhanda,</div><div class="ln">aur har shaadi mein stage ke paas wali kursi pakki.</div></div>
+<div class="lines"><div class="ln">Holi, Diwali, Eid, Chhath –</div><div class="ln">har tyohaar pe chauraahe pe unka poster.</div><div class="ln">Upar bade neta ji ki photo, neeche chhoti si unki.</div><div class="ln">Aur likha hota hai – <b>"aapka apna bhai, aapka sevak."</b></div></div>
+<div class="lines hook"><div class="ln">Bechaare 15 saal se <b>ticket ki line</b> mein khade hain.</div><div class="ln">Har chunav mein sunte hain – "agli baar pakka."</div></div>
+<div class="lines"><div class="ln">Ab jab ek seat ki jagah <b>dedh seat</b> hogi,</div><div class="ln">to party ko bhi naye chehre chahiye honge.</div><div class="ln">To bhaiya ji ki <b>dua qubool</b> ho sakti hai!</div></div>
+<div class="lines"><div class="ln">Aur ho sakta hai aapka koi jaan-pehchaan wala,</div><div class="ln">jo bolta tha "yaar, mera bhi time aayega" –</div><div class="ln">usne aaj se hi <b>naya kurta silwa</b> liya ho.</div></div>
+<div class="cue">Funny B-roll / illustration: mohalle ke chauraahe pe poster "आपका अपना भाई" · sabzi mandi mein tamatar-pyaz ke dher pe netaon ke chhote cut-out · text: "~270 नए MP · ~2000 नए MLA" · halki comic music</div>
+
+<h2>7. Twist: bhaiya ji nahi, bhabhi ji <small>(10:40 – 11:50)</small></h2>
+<div class="lines"><div class="ln">Par ruko.</div><div class="ln">Kahani mein ek <b>twist</b> hai.</div></div>
+<div class="lines hook"><div class="ln">Isi bill ke saath <b>33% seats mahilaon</b> ke liye ho sakti hain.</div><div class="ln">Har teen mein se ek seat.</div></div>
+<div class="lines"><div class="ln">To ho sakta hai bhaiya ji ki seat</div><div class="ln"><b>mahila seat</b> ban jaaye.</div><div class="ln">Aur phir poster pe photo badlegi –</div><div class="ln"><b>"aapki apni bhabhi ji."</b></div></div>
+<div class="lines"><div class="ln">Aur hum sab jaante hain ki kai jagah aage kya hota hai –</div><div class="ln">naam bhabhi ji ka, aur kaam bhaiya ji ka.</div><div class="ln">Gaon mein ise kehte hain – <b>"pradhan pati."</b></div></div>
+<div class="lines hook"><div class="ln">Agar mahila aarakshan sach mein mahilaon ke haath mein taakat de,</div><div class="ln">to ye desh ka <b>sabse bada badlaav</b> hoga.</div><div class="ln">Par agar sirf naam badle aur kursi wahi rahe –</div><div class="ln">to badla kya?</div></div>
+<div class="lines"><div class="ln">Aur ek sawaal aapki jeb ka bhi hai.</div><div class="ln">Ek MP ki tankhwah hi <b>1 lakh 24 hazar</b> mahina hai.</div><div class="ln">Upar se bhatta, ghar, gaadi, safar, aur baad mein pension.</div><div class="ln">270 naye MP, 2000 naye MLA – ye sab kharcha</div><div class="ln"><b>aapke tax</b> se hi jaayega.</div></div>
+<div class="cue">Poster ka photo morph: "आपका अपना भाई" → "आपकी अपनी भाभी जी" · text "33% महिला आरक्षण" · phir ₹ ka meter: "MP salary ₹1.24 लाख/माह + भत्ते"</div>
+
+<h2>8. Dono paksh – imaandaari se <small>(11:50 – 12:50)</small></h2>
+<div class="lines"><div class="ln">Ab dono taraf ki baat.</div></div>
+<div class="lines"><div class="ln"><b>Sarkar</b> kehti hai –</div><div class="ln">1971 se seats badhi nahi, aabaadi do guna se zyada ho gayi.</div><div class="ln">Aaj ek MP ke paas lagbhag <b>27 lakh</b> log hain.</div><div class="ln">Itne logon ki baat ek aadmi kaise sunega?</div><div class="ln">Seats badhengi to ilaake chhote honge, MP aapke kareeb hoga.</div></div>
+<div class="lines"><div class="ln">Aur kisi state ka hissa kam nahi hoga – sabko barabar 50%.</div></div>
+<div class="lines"><div class="ln"><b>Opposition</b> kehti hai –</div><div class="ln">percentage barabar hai, par <b>North aur South</b> ka faasla aur badhega.</div><div class="ln">Aur mahila aarakshan abhi ki 543 seats pe hi kyun nahi?</div><div class="ln">Use seats badhane se kyun joda?</div></div>
+<div class="lines hook"><div class="ln">Dono ki baat mein dum hai.</div><div class="ln">Par ek baat pakki –</div><div class="ln">sansad <b>badi</b> karne se pehle</div><div class="ln">use <b>mazboot</b> karna zaroori hai.</div></div>
+<div class="cue">Split screen: "सरकार" (kesariya) vs "विपक्ष" (neela) · graphic: "1 MP = ~27 लाख लोग" → "~18 लाख"</div>
+
+<h2>9. Antim baat + CTA <small>(12:50 – 14:00)</small></h2>
+<div class="lines"><div class="ln">Dosto, aakhri baat.</div></div>
+<div class="lines hook"><div class="ln">China ke paas <b>3000 kursiyaan</b> hain,</div><div class="ln">par ek bhi kursi "naa" nahi bolti.</div><div class="ln">India ke paas 543 kursiyaan hain,</div><div class="ln">aur unhone apni hi sarkar ko <b>naa</b> bol diya.</div></div>
+<div class="lines"><div class="ln">Yahi hamari taakat hai.</div><div class="ln">Kursiyaan 815 hon ya 850 –</div><div class="ln">bas ye taakat kam nahi honi chahiye.</div></div>
+<div class="lines hook"><div class="ln">Aur mohalle ke bhaiya ji se ek guzaarish –</div><div class="ln">naya kurta silwa lo, koi baat nahi.</div><div class="ln">Par ticket milne ke baad</div><div class="ln"><b>mohalle ka raasta mat bhoolna.</b></div></div>
+<div class="lines"><div class="ln">Ab aap batao –</div><div class="ln">Lok Sabha ki seats badhni chahiye ya nahi?</div><div class="ln">Comment mein <b>"HAAN"</b> ya <b>"NAA"</b> likho,</div><div class="ln">aur apne state ka naam bhi likho.</div></div>
+<div class="lines"><div class="ln">Aur apne mohalle ke us bhaiya ji ko ye video zaroor bhejna,</div><div class="ln">jinka poster aapke ghar ke saamne laga hai.</div><div class="ln">Aisi hi seedhi baaton ke liye channel ko <b>subscribe</b> kijiye.</div><div class="ln">Main aapka dost <b>Rohit.</b></div><div class="ln">Jai Hind.</div></div>
+<div class="cue">Comment poll card: HAAN 👍 / NAA 👎 + "अपने state का नाम" · subscribe animation · end screen</div>
+
+<h2>Sources <small>(1 Dec 2026)</small></h2>
+<div class="cue">Delimitation (Second) Bill 2026 + 132nd Amendment tabled 30 Nov, vote 1 Dec 4 PM, limit 850, 50% har state, freeze 2051: South Matters / Deccan Herald 30 Nov–1 Dec 2026 · April 2026 vote 298–230: Wikipedia (Constitution 131st Amendment Bill 2026) · UP 120, TN 58-59: Business Standard 27 Nov 2026 · NPC ~3000 sadasya, saal mein ~2 hafte, rubber stamp: Wikipedia NPC / ORF · 2018 term limit vote 2958–2–3, 2023 Xi teesra term 2952–0: Reuters / BBC · Nepal Balen Shah PM 27 Mar 2026: US News / NBC · Bangladesh Tarique Rahman PM 17 Feb 2026: Al Jazeera · Myanmar Min Aung Hlaing President 10 Apr 2026: Al Jazeera · Pakistan Field Marshal Asim Munir: Reuters 2025 · MP salary Rs 1.24 lakh/mahina (Apr 2025 revision): PIB · ~4100 MLA, 50% = ~2000 (andaaza)</div>
+</main></div>
+<div id="tip">Full screen ke liye: neeche <b>Share ⬆︎</b> dabao → <b>Add to Home Screen</b>. Phir Home Screen par <b>Script</b> icon se kholo.</div>
+<div class="mode"><button id="mRemote">Remote</button><button id="mVoice">🎙 Voice</button><span id="micst"></span></div>
+<div class="bar">
+  <button id="dn" aria-label="Akshar chhote karo">A−</button>
+  <button id="up" aria-label="Akshar bade karo">A+</button>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, size=null;
+  try{ size=parseInt(localStorage.getItem('fs'),10)||null; }catch(e){}
+  function apply(){ if(size) root.style.setProperty('--fs', size+'px'); }
+  function cur(){ return size || parseInt(getComputedStyle(root).getPropertyValue('--fs'),10) || 30; }
+  function set(n){ size=Math.max(18,Math.min(56,n)); apply(); try{localStorage.setItem('fs',size);}catch(e){} }
+  apply();
+  document.getElementById('up').onclick=function(){ set(cur()+4); };
+  document.getElementById('dn').onclick=function(){ set(cur()-4); };
+  // opened in Safari (not from the Home Screen icon): show how to get full screen, for a few seconds
+  var standalone=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+  if(!standalone && /iPhone|iPad/.test(navigator.userAgent)){ var t=document.getElementById('tip'); t.style.display='block'; setTimeout(function(){ t.style.display='none'; },8000); t.onclick=function(){ t.style.display='none'; }; }
+})();
+// Remote: each press moves the page up a little (about 2 text lines), slowly — never a whole page
+(function(){
+  // The page itself can not scroll: the script only moves when this code moves it.
+  var vp=document.getElementById('vp'), M=vp.querySelector('main');
+  var busy=0, y=0, target=null, anim=0;
+  function lineH(){ return parseFloat(getComputedStyle(document.body).fontSize)*1.65; }
+  function maxY(){ return Math.max(0,M.offsetHeight-vp.clientHeight*0.5); }
+  function setY(v){ y=Math.max(0,Math.min(maxY(),v)); M.style.transform='translateY('+(-y)+'px)'; try{ localStorage.setItem('sy',Math.round(y)); }catch(e){} }
+  function step(d){
+    animTo((target===null?y:target)+d*Math.round(lineH()*2));
+    if(window.__voiceSync) setTimeout(window.__voiceSync,650);
+  }
+  function animTo(to){
+    to=Math.max(0,Math.min(maxY(),to));
+    target=to;
+    var start=y, dist=to-start, t0=performance.now(), dur=want?320:600;
+    cancelAnimationFrame(anim);
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      setY(start+dist*e);
+      if(p<1) anim=requestAnimationFrame(tick); else target=null;
+    })(t0);
+  }
+  window.addEventListener('scroll',function(){ if(window.pageYOffset) window.scrollTo(0,0); });
+  var NEXT=['ArrowDown','ArrowRight','PageDown',' ','Enter','MediaTrackNext','MediaPlayPause'];
+  var PREV=['ArrowUp','ArrowLeft','PageUp','Backspace','MediaTrackPrevious'];
+  document.addEventListener('keydown',function(e){
+    var now=Date.now();
+    var kc=e.keyCode||e.which, isN=NEXT.indexOf(e.key)>-1||NEXT.indexOf(e.code)>-1||[34,40,39,32,13,176,179].indexOf(kc)>-1,
+        isP=PREV.indexOf(e.key)>-1||PREV.indexOf(e.code)>-1||[33,38,37,8,177].indexOf(kc)>-1;
+    if(isN){ e.preventDefault(); if(now-busy<300) return; busy=now; step(1); }
+    else if(isP){ e.preventDefault(); if(now-busy<300) return; busy=now; step(-1); }
+  });
+  var wAt=0, ty=null;
+  // take keyboard focus so a Bluetooth remote's keys reach this page
+  document.body.setAttribute('tabindex','-1'); try{ window.focus(); document.body.focus({preventScroll:true}); }catch(e){}
+  document.addEventListener('mousedown',function(){ try{ document.body.focus({preventScroll:true}); }catch(e){} });
+  window.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var t=Date.now(); if(t-wAt<600||Math.abs(e.deltaY)<4) return; wAt=t; step(e.deltaY>0?1:-1);
+  },{passive:false});
+  // swipe (finger, or a remote that sends swipes): any swipe, short or long, = one small step
+  window.addEventListener('touchstart',function(e){ if(e.target.closest('.bar,.mode')) return; ty=e.touches[0].clientY; try{ document.body.focus({preventScroll:true}); }catch(_){} },{passive:true});
+  window.addEventListener('touchmove',function(e){ if(ty!==null) e.preventDefault(); },{passive:false});
+  window.addEventListener('touchend',function(e){
+    if(ty===null) return; var dy=e.changedTouches[0].clientY-ty; ty=null;
+    var now=Date.now(); if(Math.abs(dy)<25||now-busy<300) return; busy=now; step(dy<0?1:-1);
+  },{passive:true});
+  // ---------- VOICE mode: listens, and when a line is spoken the next line moves up under the camera ----------
+  var V={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऋ':'ri','ऑ':'o'};
+  var C={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l'};
+  var MT={'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ृ':'ri','ॉ':'o','ॅ':'e'};
+  var NUK={'क':'k','ख':'kh','ग':'g','ज':'z','ड':'r','ढ':'rh','फ':'f'};
+  function devToLatin(str){ var out='',ch=Array.from(str.normalize('NFC'));
+    for(var i=0;i<ch.length;i++){ var c=ch[i],n=ch[i+1];
+      if(V[c]){out+=V[c];continue}
+      if(C[c]){ var b=C[c]; if(n==='़'){b=NUK[c]||b;i++} var nn=ch[i+1]; out+=b;
+        if(nn==='्'){i++;continue} if(MT[nn]){out+=MT[nn];i++;continue} out+='a';continue }
+      if(c==='ं'||c==='ँ'){out+='n';continue} if(c==='ः'){out+='h';continue} if(MT[c]){out+=MT[c];continue} out+=c; }
+    return out; }
+  function key(w){ w=w.replace(/[०-९]/g,function(d){return '०१२३४५६७८९'.indexOf(d)}).toLowerCase();
+    if(/[ऀ-ॿ]/.test(w)) w=devToLatin(w); var s=w.replace(/[^a-z0-9]/g,''); if(!s) return '';
+    s=s.replace(/ph/g,'f').replace(/w/g,'v').replace(/z/g,'j').replace(/q/g,'k').replace(/x/g,'ks').replace(/ck/g,'k').replace(/c(?!h)/g,'k').replace(/sh/g,'s').replace(/([kgcjtdpbr])h/g,'$1').replace(/n(?=[pbm])/g,'m');
+    var f=s[0], r=s.slice(1).replace(/[aeiouy]/g,''); s=(/[aeiou]/.test(f)?'a':f)+r; return s.replace(/(.)\1+/g,'$1'); }
+  function lev(a,b){ if(a===b) return 0; var m=a.length,n=b.length; if(!m||!n) return m||n; var p=[],j,i; for(j=0;j<=n;j++)p[j]=j;
+    for(i=1;i<=m;i++){ var q=[i]; for(j=1;j<=n;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q } return p[n]; }
+  function same(a,b){ if(!a||!b) return false; if(a===b) return true; var L=Math.max(a.length,b.length); if(L<=2) return false; return lev(a,b)<=(L>=6?2:1); }
+  // the spoken lines and their words (screen-cue boxes and headings are not read)
+  var LN=[].slice.call(document.querySelectorAll('.lines .ln')), W=[], LS=[];
+  LN.forEach(function(el,li){ var st=W.length; el.textContent.split(/\s+/).forEach(function(t){ var k=key(t); if(k) W.push({k:k,line:li}); }); LS.push({start:st,end:W.length}); });
+  var pos=0, cur=0, heard=0, lastCount=0, silence=null, rec=null, want=false;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var micst=document.getElementById('micst');
+  function topOf(li){ return LN[li].offsetTop-parseFloat(getComputedStyle(M).paddingTop)-2; }
+  var reread=false;
+  function showLine(li){ if(li>cur) reread=false; cur=li; heard=0; animTo(topOf(li)); }
+  function nextLine(){ if(cur<LN.length-1){ pos=LS[cur+1].start; showLine(cur+1); } }
+  function setPos(p){ pos=Math.max(0,Math.min(W.length,p)); var li=pos<W.length?W[pos].line:LN.length-1;
+    // fast talkers: only the last word of the line is left -> already bring up the next line
+    if(!reread&&li===cur&&LS[cur]&&LS[cur].end-LS[cur].start>=4&&LS[cur].end-pos<=1) li=Math.min(LN.length-1,cur+1), pos=LS[li].start;
+    // the line just finished: bring the next one up to the camera
+    if(li!==cur){ showLine(li); } }
+  function firstVisible(){ var top=y+parseFloat(getComputedStyle(M).paddingTop)-4; for(var k=0;k<LN.length;k++){ if(LN[k].offsetTop+LN[k].offsetHeight*0.5>=top) return k; } return 0; }
+  window.__voiceSync=function(){ if(!want) return; var li=firstVisible(); cur=li; pos=LS[li].start; heard=0; };
+  function matchTail(tail){ if(!tail.length) return; var last=tail[tail.length-1], best=-1, bs=0, back=-1, bb=0;
+        var from=Math.max(0,pos-2), to=Math.min(W.length-1,pos+18);
+    for(var j=from;j<=to;j++){ if(!same(last,W[j].k)) continue;
+      var sc=1,ti=tail.length-2,wi=j-1,sk=0;
+      while(ti>=0&&wi>=0&&sc<6){ if(same(tail[ti],W[wi].k)){sc++;ti--;wi--} else if(sk<2&&ti>0&&same(tail[ti-1],W[wi].k)){ti--;sk++} else if(sk<2&&wi>0&&same(tail[ti],W[wi-1].k)){wi--;sk++} else break; }
+      var jump=j-pos, need=jump<=2?1:jump<=8?2:3;
+      if(sc>=need&&(sc>bs||(sc===bs&&Math.abs(jump)<Math.abs(best-pos)))){best=j;bs=sc} }
+    if(best>=pos-1&&best+1>pos) setPos(best+1); }
+  function onWords(text,fin){ var all=text.split(/\s+/).filter(Boolean), d=all.length-lastCount; if(d>0) heard+=d; lastCount=Math.max(lastCount,all.length);
+    micst.textContent=all.slice(-4).join(' ');
+    matchTail(all.slice(-6).map(key).filter(Boolean));
+    clearTimeout(silence); silence=setTimeout(lineCheck, fin?150:700); }
+  // spoke roughly the whole line, even with some wrong words: move on when you pause
+  function lineCheck(){ var L=LS[cur]; if(!L) return; var len=Math.max(1,L.end-L.start);
+    // only move on when the line is really (almost) done - a pause or "umm" while stuck no longer pushes it up
+    var done=(pos-L.start)/len;
+    if((pos>L.start&&L.end-pos<=2)||done>=0.75||(done>=0.4&&heard>=len+2)) nextLine(); }
+  function setMic(on,msg){ micst.classList.toggle('live',on); micst.textContent=msg||(on?'Sun raha hai…':''); }
+  function startRec(){
+    if(!SR){ setMic(false,'Voice yahan nahi chalta'); return; }
+    want=true; window.__voiceSync();
+    if(!rec){ rec=new SR(); rec.lang='hi-IN'; rec.continuous=true; rec.interimResults=true;
+      rec.onstart=function(){ lastCount=0; setMic(true); if(window.__awake) setTimeout(window.__awake,500); };
+      rec.onresult=function(e){ var t='',fin=false; for(var i=0;i<e.results.length;i++){ t+=e.results[i][0].transcript+' '; if(i===e.results.length-1) fin=e.results[i].isFinal; } onWords(t.trim(),fin); };
+      rec.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed'){ want=false; setMic(false,'Mic ki permission do'); } };
+      rec.onend=function(){ lastCount=0; if(want) setTimeout(function(){ try{rec.start()}catch(_){} },150); else setMic(false); };
+    }
+    try{ rec.start(); }catch(_){}
+  }
+  function stopRec(){ want=false; clearTimeout(silence); try{ rec&&rec.stop(); }catch(_){} setMic(false); }
+  var bR=document.getElementById('mRemote'), bV=document.getElementById('mVoice');
+  function setMode(m,start){ bR.classList.toggle('on',m==='remote'); bV.classList.toggle('on',m==='voice'); try{ localStorage.setItem('mode',m); }catch(_){}
+    if(m==='voice'){ if(start) startRec(); else setMic(false,'Tap karo, mic shuru'); } else stopRec(); }
+  bR.onclick=function(){ setMode('remote'); };
+  bV.onclick=function(){ setMode('voice',true); };
+  // one mode only: voice listens all the time AND the remote works together with it
+  var savedMode='voice';
+  setMode(savedMode,false);
+  // voice mode saved from last time: the mic needs one tap to start (browser rule)
+  document.addEventListener('touchend',function(){ if(savedMode==='voice'&&bV.classList.contains('on')&&!want) startRec(); },{once:true});
+  document.addEventListener('click',function(e){ if(bV.classList.contains('on')&&!want&&!e.target.closest('.mode')) startRec(); });
+  window.__vt={feed:onWords,state:function(){return {pos:pos,cur:cur,y:y,want:want}},startRec:startRec,setMode:setMode,lineCheck:lineCheck};
+  // every time the page opens, the script starts from the very beginning
+  try{ localStorage.removeItem('sy'); }catch(e){}
+  setY(0);
+  // keep the screen awake while reading
+  // keep the screen on (voice mode has no button presses, so iPhone would lock the screen)
+  var lock=null, vid=document.createElement('video');
+  vid.src='awake.mp4'; vid.muted=true; vid.loop=true; vid.setAttribute('playsinline',''); vid.setAttribute('muted','');
+  vid.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+  document.body.appendChild(vid);
+  function awake(){
+    try{ if(navigator.wakeLock&&!lock){ navigator.wakeLock.request('screen').then(function(l){ lock=l; l.addEventListener('release',function(){ lock=null; }); }).catch(function(){}); } }catch(e){}
+    if(vid.paused){ var pr=vid.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  }
+  // iPhone pauses the little video when the mic starts: play it again right away
+  vid.addEventListener('pause',function(){ if(!document.hidden) setTimeout(awake,300); });
+  window.__awake=awake;
+  awake();
+  ['touchend','click','keydown'].forEach(function(ev){ document.addEventListener(ev,awake,true); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) awake(); });
+  setInterval(function(){ if(!document.hidden) awake(); },3000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prompter">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>Voice Prompter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an iPhone utility — the setup feels like iOS Settings, the stage like a broadcast prompter.
+   IDEA: a studio teleprompter with a red tally light that listens.
+   PICTURE: the script itself, huge on black, already-read words fading.
+   COLOUR and TYPE: iOS greys, black stage, tally red #ff3b30; Hind for Devanagari + Latin.
+   LAYOUT: one column of grouped cards, Start pinned at the thumb; stage = text + thumb bar. */
+:root{color-scheme:light dark;--red:#ff3b30;--bg:#f2f2f7;--card:#fff;--ink:#000;--mut:#8a8a8e;--sep:#e3e3e8;--fill:#e9e9ee;--fs:38px;--guide:0%}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#fff;--mut:#98989f;--sep:#38383a;--fill:#2c2c2e}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:17px/1.45 Hind,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-text-size-adjust:100%}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+#setup{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font-size:34px;line-height:1.1;margin:10px 4px 2px;display:flex;align-items:center;gap:10px;font-weight:700}
+h1 i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #ff3b3030;flex:none}
+.sub{color:var(--mut);margin:0 4px 18px;font-size:16px}
+.cap{font-size:13px;color:var(--mut);margin:22px 16px 7px}
+.card{background:var(--card);border-radius:14px;overflow:hidden}
+textarea{display:block;width:100%;min-height:38vh;padding:14px 16px;border:0;background:transparent;font-size:20px;line-height:1.6;resize:none;outline:none}
+.tools{display:flex;gap:8px;align-items:center;padding:8px 10px 10px;border-top:1px solid var(--sep);flex-wrap:wrap}
+.pill{height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--fill);font-size:16px;font-weight:600}
+.pill.red{color:var(--red)}
+.meta{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap;padding-right:6px}
+.item{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 16px}
+.item+.item{border-top:1px solid var(--sep)}
+.item .lab{flex:1;line-height:1.25}
+.item small{display:block;color:var(--mut);font-size:13px}
+.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;flex:none;margin:0;transition:background .2s}
+.sw:before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:transform .2s}
+.sw:checked{background:#34c759}.sw:checked:before{transform:translateX(20px)}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;flex:none}
+.seg button{border:0;background:none;height:32px;padding:0 14px;border-radius:7px;font-size:15px;font-weight:600}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px #0002}
+input[type=range]{flex:1;accent-color:var(--red);height:40px}
+.aa{width:44px;text-align:center;font-weight:700;color:var(--mut)}
+details{background:var(--card);border-radius:14px;margin-top:22px}
+summary{list-style:none;min-height:54px;display:flex;align-items:center;padding:0 16px;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"›";margin-left:auto;color:var(--mut);font-size:24px;transition:transform .2s}
+details[open] summary:after{transform:rotate(90deg)}
+details ol{margin:0;padding:0 18px 16px 38px;color:var(--ink);font-size:16px}
+details li{margin:6px 0}
+#hsbanner{display:none;background:var(--card);border-radius:14px;padding:12px 16px;margin-top:4px;font-size:15px}
+#hsbanner b{color:var(--red)}
+#warn{display:none;background:#ff3b301a;color:var(--red);padding:12px 16px;border-radius:14px;margin-top:14px;font-size:15px}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(transparent,var(--bg) 35%)}
+.go{display:block;width:100%;max-width:608px;margin:0 auto;height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:20px;font-weight:700;box-shadow:0 6px 20px #ff3b3055}
+.go:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #ff3b3077;outline-offset:2px}
+.hide{display:none!important}
+
+#stage{position:fixed;inset:0;background:#000;color:#fff;display:none;flex-direction:column;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#stage.on{display:flex}
+#topsafe{height:env(safe-area-inset-top);flex:none}#prog{height:3px;background:#222;flex:none}#prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+#scroller{flex:1;overflow-y:hidden;touch-action:none;overflow-x:hidden;position:relative;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#text{padding:6px max(6vw,20px,env(safe-area-inset-right)) 100vh max(6vw,20px,env(safe-area-inset-left));font-size:var(--fs);line-height:1.25;font-weight:700}
+#stage.mirror #text{transform:scaleX(-1)}
+.ln{margin:0 0 .55em;color:#5a5a5a;transition:color .25s}
+.ln.done{visibility:hidden}
+#stage.one .ln:not(.cur):not(.nxt){visibility:hidden}
+.ln.nxt{color:#a0a0a0}
+#stage.novoice .w.now{background:none}
+.ln.cur{color:#fff}
+.w{border-radius:6px;padding:0 .04em}
+.ln.cur .w.rd{color:#7a7a7a}
+#stage.novoice .ln.cur .w.rd{color:#fff}
+.w.now{background:var(--red);color:#fff!important}
+.mark{position:fixed;top:30%;border:11px solid transparent;margin-top:6px;pointer-events:none;z-index:2}
+.mark.l{left:0;border-left-color:var(--red)}.mark.r{right:0;border-right-color:var(--red)}
+#heard{text-align:center;font-size:14px;color:#8a8a8a;padding:4px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:26px}
+#bar{display:flex;gap:6px;align-items:center;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#0b0b0b;border-top:1px solid #1f1f1f}
+#bar button{height:52px;min-width:50px;padding:0 12px;border:0;border-radius:14px;background:#1f1f1f;color:#fff;font-size:18px;font-weight:600}
+#bar button:active{background:#333}
+#mic{display:flex;align-items:center;gap:8px;flex:1;justify-content:center;font-size:16px!important;white-space:nowrap}
+#mic i{width:11px;height:11px;border-radius:50%;background:#555;flex:none}
+#mic.live i{background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #ff3b3000}0%{box-shadow:0 0 0 0 #ff3b3099}}
+#next{min-width:72px!important;background:#2a2a2a!important;font-size:22px!important}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:140px;font-weight:700;color:var(--red);background:#000c;z-index:5}
+#count.on{display:flex}
+#sheet{position:fixed;inset:0;display:none;z-index:9;background:#0008;align-items:flex-end}
+#sheet.on{display:flex}
+#sheet .pan{width:100%;max-width:640px;margin:0 auto;background:#1c1c1e;color:#fff;border-radius:18px 18px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom))}
+#sheet .grab{width:38px;height:5px;border-radius:3px;background:#555;margin:0 auto 10px}
+#sheet h3{margin:4px 0 6px;font-size:20px}
+#sheet .item{padding:6px 0;--sep:#38383a;--fill:#39393d}
+#sheet .row2{display:flex;gap:10px;margin-top:12px}
+#sheet .row2 button{flex:1;height:52px;border:0;border-radius:14px;background:#2c2c2e;color:#fff;font-weight:600;font-size:17px}
+#sheet .row2 .ok{background:var(--red)}
+@media(prefers-reduced-motion:reduce){#scroller{scroll-behavior:auto}#mic.live i{animation:none}}
+</style>
+</head>
+<body>
+<main id="setup">
+  <h1><i></i>Voice Prompter</h1>
+  <p class="sub">Script daalo, Start dabao, bolna shuru karo.</p>
+  <div id="hsbanner">Isse app ki tarah chalane ke liye: neeche <b>Share</b> button → <b>Add to Home Screen</b>.</div>
+
+  <div class="cap">SCRIPT</div>
+  <div class="card">
+    <textarea id="script" spellcheck="false" placeholder="Yahan apni script paste karo…"></textarea>
+    <div class="tools">
+      <select id="saved" class="pill" aria-label="Saved script" style="max-width:170px;padding:0 12px;border:0"><option value="">Saved script…</option><option value="scripts/trump-u-turn.txt">Trump U-turn (30 Nov)</option></select>
+      <button class="pill" id="paste">Paste</button>
+      <button class="pill red" id="clear">Saaf karo</button>
+      <span class="meta" id="meta"></span>
+    </div>
+  </div>
+
+  <div class="cap">SETTINGS</div>
+  <div class="card">
+    <div class="item"><span class="lab">Bolne ki bhasha</span>
+      <div class="seg" id="langseg"><button data-v="hi-IN">Hindi</button><button data-v="en-IN">English</button></div>
+      <select id="lang" class="hide"><option value="hi-IN">hi</option><option value="en-IN">en</option><option value="en-US">us</option></select>
+    </div>
+    <label class="item"><span class="lab">Aawaz se aage badhe<small>Earphone ka mic aapki aawaz sunega</small></span><input type="checkbox" class="sw" id="voice" checked></label>
+    <label class="item"><span class="lab">Earphone button = agli line<small>1 baar dabao aage, 3 baar peeche</small></span><input type="checkbox" class="sw" id="ear"></label>
+    <div class="item"><span class="lab">Button test<small id="btntest">Test dabao, phir earphone ka button dabao</small><small id="btnstat"></small></span><button class="pill" id="btntestbtn">Test</button></div>
+    <div class="item"><span class="lab">Ek saath kitni lines<small>Upar safed = abhi wali, neeche grey = aage wali</small></span><b id="nlv" style="min-width:24px;text-align:right">1</b><input id="nl" type="range" min="1" max="8" step="1" value="1" aria-label="Ek saath kitni lines" style="max-width:130px"></div>
+    <label class="item"><span class="lab">Galti ho to bhi aage badhe<small>Line poori boli to agli line</small></span><input type="checkbox" class="sw" id="lenient" checked></label>
+    <label class="item"><span class="lab">Mirror text<small>Sirf glass wale teleprompter rig ke liye</small></span><input type="checkbox" class="sw" id="mirror"></label>
+    <div class="item"><span class="lab">Ek line mein shabd<small>Sabse right = poori line, todo mat</small></span><b id="wplv" style="min-width:40px;text-align:right">Poori</b><input id="wpl" type="range" min="3" max="16" step="1" value="16" aria-label="Ek line mein shabd" style="max-width:130px"></div>
+    <div class="item"><span class="aa" style="font-size:14px">A</span><input id="fs" type="range" min="28" max="120" step="2" value="38" aria-label="Text size"><span class="aa" style="font-size:24px">A</span></div>
+  </div>
+
+  <details>
+    <summary>iPhone pe pehli baar? (zaroori)</summary>
+    <ol>
+      <li>Settings → General → Keyboard → <b>Enable Dictation</b> ON karo.</li>
+      <li>Earphone lagao. Start dabane par mic ki permission aaye to <b>Allow</b>.</li>
+      <li>Bolte raho — script khud aage badhegi. Atke to earphone ka button 1 baar dabao.</li>
+      <li>Silent mode / Focus se dikkat nahi; bas Low Power Mode off rakho to mic band nahi hoga.</li>
+    </ol>
+  </details>
+  <div id="warn"></div>
+</main>
+<div class="dock" id="dock"><button class="go" id="start">Start</button></div>
+
+<section id="stage" aria-label="Prompter">
+  <div id="topsafe"></div>
+  <div id="scroller"><div id="text"></div></div>
+  <span class="mark l"></span><span class="mark r"></span>
+  <div id="count"></div>
+  <div id="heard"></div>
+  <div id="prog"><i></i></div>
+  <div id="bar">
+    <button id="back" aria-label="Band karo">✕</button>
+    <button id="aa" aria-label="Settings">Aa</button>
+    <button id="mic" aria-label="Mic on/off"><i></i><span id="mict">Mic</span></button>
+    <button id="prev" aria-label="Pichhli line">▲</button>
+    <button id="next" aria-label="Agli line">▼</button>
+  </div>
+</section>
+
+<div id="sheet" role="dialog" aria-label="Prompter settings">
+  <div class="pan">
+    <div class="grab"></div>
+    <h3>Display</h3>
+    <div class="item"><span class="aa" style="font-size:14px">A</span><input id="fs2" type="range" min="28" max="120" step="2" aria-label="Text size"><span class="aa" style="font-size:24px">A</span></div>
+    <label class="item"><span class="lab">Mirror text</span><input type="checkbox" class="sw" id="mirror2"></label>
+    <div class="row2"><button id="restart">Shuru se</button><button class="ok" id="sheetok">Done</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const SAMPLE = `Namaste doston, aaj ki video mein hum baat karenge market ke bare mein.
+Pichhle hafte Nifty ne ek naya high banaya, lekin volume kam tha.
+Iska matlab hai ki bade players abhi bhi wait kar rahe hain.
+Aaj main aapko teen stocks bataunga jo mere watchlist mein hain.
+Video ko end tak dekhiye, aur channel ko subscribe zaroor kijiye.`;
+
+// ---------- storage ----------
+const store = {get(k,d){try{const v=localStorage.getItem('vp_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+               set(k,v){try{localStorage.setItem('vp_'+k,JSON.stringify(v))}catch(e){}}};
+$('#script').value = store.get('script', SAMPLE);
+$('#lang').value = store.get('lang','hi-IN');
+$('#mirror').checked = store.get('mirror',false);
+$('#lenient').checked = store.get('lenient',true);
+$('#nl').value = store.get('nl2',1); $('#nlv').textContent=$('#nl').value;
+$('#nl').oninput=()=>{$('#nlv').textContent=$('#nl').value;store.set('nl2',+$('#nl').value)};
+const wplLab=()=>{$('#wplv').textContent=+$('#wpl').value>=16?'Poori':$('#wpl').value};
+$('#wpl').value = store.get('wpl2',16); wplLab();
+$('#wpl').oninput=()=>{wplLab();store.set('wpl2',+$('#wpl').value)};
+$('#voice').checked = store.get('voice',true);
+$('#ear').checked = store.get('ear3',false);
+
+// ---------- phonetic key: Devanagari & Roman Hinglish compare equal ----------
+const V = {'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऋ':'ri','ऑ':'o'};
+const C = {'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ळ':'l'};
+const M = {'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ृ':'ri','ॉ':'o','ॅ':'e'};
+const NUK = {'क':'k','ख':'kh','ग':'g','ज':'z','ड':'r','ढ':'rh','फ':'f'};
+function devToLatin(s){
+  let out='';const ch=[...s.normalize('NFC')];
+  for(let i=0;i<ch.length;i++){
+    const c=ch[i], n=ch[i+1];
+    if(V[c]){out+=V[c];continue}
+    if(C[c]){
+      let base=C[c];
+      if(n==='़'){base=NUK[c]||base;i++;}
+      const nn=ch[i+1];
+      out+=base;
+      if(nn==='्'){i++;continue}
+      if(M[nn]){out+=M[nn];i++;continue}
+      out+='a';continue;
+    }
+    if(c==='ं'||c==='ँ'){out+='n';continue}
+    if(c==='ः'){out+='h';continue}
+    if(M[c]){out+=M[c];continue}
+    out+=c;
+  }
+  return out;
+}
+const DIGITS={'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
+function norm(w){
+  w=w.replace(/[०-९]/g,d=>DIGITS[d]).toLowerCase();
+  if(/[ऀ-ॿ]/.test(w)) w=devToLatin(w);
+  return w.replace(/[^a-z0-9]/g,'');
+}
+function key(w){
+  let s=norm(w); if(!s) return '';
+  s=s.replace(/ph/g,'f').replace(/w/g,'v').replace(/z/g,'j').replace(/q/g,'k').replace(/x/g,'ks')
+     .replace(/ck/g,'k').replace(/c(?!h)/g,'k').replace(/sh/g,'s').replace(/([kgcjtdpbr])h/g,'$1');
+  const first=s[0];
+  let rest=s.slice(1).replace(/[aeiouy]/g,'');
+  s=(/[aeiou]/.test(first)?'a':first)+rest;
+  return s.replace(/(.)\1+/g,'$1');
+}
+function lev(a,b){
+  if(a===b) return 0; const m=a.length,n=b.length; if(!m||!n) return m||n;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}
+  return p[n];
+}
+function same(k1,k2){
+  if(!k1||!k2) return false;
+  if(k1===k2) return true;
+  const L=Math.max(k1.length,k2.length);
+  if(L<=2) return false;
+  return lev(k1,k2) <= (L>=6?2:1);
+}
+
+// ---------- script model ----------
+let words=[], lines=[], pos=0, curLine=0;
+function build(){
+  const raw=$('#script').value.replace(/\r/g,'');
+  const parts=[];
+  const max=+$('#wpl').value>=16?1e9:Math.max(2,+$('#wpl').value||6);
+  // chop a run of words into balanced pieces of at most `max` words
+  const chop=ws=>{const n=Math.ceil(ws.length/max),sz=Math.ceil(ws.length/n);for(let i=0;i<ws.length;i+=sz)parts.push(ws.slice(i,i+sz).join(' '))};
+  raw.split(/\n+/).forEach(par=>{
+    // sentence ends (। | . ? !), then commas, then a hard word limit — so a "line" is short
+    par.split(/(?<=[।|.?!॥])\s*/).forEach(sen=>{
+      const ws=sen.trim().split(/\s+/).filter(Boolean); if(!ws.length) return;
+      if(ws.length<=max){parts.push(ws.join(' '));return}
+      let buf=[];
+      sen.split(/(?<=[,;:،])\s*/).forEach(c=>{
+        const cw=c.trim().split(/\s+/).filter(Boolean); if(!cw.length) return;
+        if(buf.length+cw.length<=max){buf.push(...cw)} else {if(buf.length)chop(buf);buf=cw.slice()}
+      });
+      if(buf.length)chop(buf);
+    });
+  });
+  words=[]; lines=[];
+  const html=parts.map((p,li)=>{
+    const ws=p.split(/\s+/).filter(Boolean); const start=words.length;
+    const spans=ws.map(t=>{const i=words.length;words.push({t,k:key(t),line:li});return `<span class="w" id="w${i}">${esc(t)}</span>`}).join(' ');
+    lines.push({start,end:words.length});
+    return `<p class="ln" id="l${li}">${spans}</p>`;
+  }).join('');
+  $('#text').innerHTML=html;
+  pos=0;curLine=-1;setLine(0,true);
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// ---------- rendering ----------
+let heardInLine=0, nowEl=null;
+function setLine(li,force){
+  li=Math.max(0,Math.min(lines.length-1,li));
+  if(li!==curLine||force){
+    heardInLine=0;
+    document.querySelectorAll('.ln').forEach((el,i)=>{el.classList.toggle('done',i<li);el.classList.toggle('cur',i===li);el.classList.toggle('nxt',i>li&&i<li+(+$('#nl').value||1))});
+    curLine=li; scrollToLine();
+  }
+  paint();
+}
+function paint(){
+  const L=lines[curLine]; if(!L) return;
+  for(let i=L.start;i<L.end;i++){const el=$('#w'+i); el.classList.toggle('rd',i<pos)}
+  if(nowEl) nowEl.classList.remove('now');
+  nowEl = (pos>=L.start&&pos<L.end) ? $('#w'+pos) : null;
+  if(nowEl) nowEl.classList.add('now');
+  $('#prog i').style.width=(words.length?pos/words.length*100:0)+'%';
+}
+function scrollToLine(){
+  const el=$('#l'+curLine), sc=$('#scroller'); if(!el) return;
+  const g=sc.clientHeight*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--guide'))/100;
+  sc.scrollTop = el.offsetTop - g - 6;
+  const t=sc.getBoundingClientRect().top+g+'px'; document.querySelectorAll('.mark').forEach(m=>m.style.top=t);
+}
+function goPos(p){
+  pos=Math.max(0,Math.min(words.length,p));
+  const li = pos>=words.length ? lines.length-1 : words[pos].line;
+  setLine(li);
+}
+function nextLine(){ if(curLine<lines.length-1){pos=lines[curLine+1].start;setLine(curLine+1)} else {pos=words.length;paint()} }
+function prevLine(){ const li=Math.max(0,curLine-1); pos=lines[li].start; setLine(li,true) }
+
+// ---------- matching heard words against the script ----------
+const LOOK=18;
+function matchTail(tail){
+  // tail: array of keys, newest last. Find script index j (ahead of pos) where tail ends.
+  if(!tail.length) return;
+  const last=tail[tail.length-1]; let best=-1,bestScore=0;
+  const from=Math.max(0,pos-2), to=Math.min(words.length-1,pos+LOOK);
+  for(let j=from;j<=to;j++){
+    if(!same(last,words[j].k)) continue;
+    // count backwards agreement, allowing one skip on either side
+    let s=1,ti=tail.length-2,wi=j-1,skips=0;
+    while(ti>=0&&wi>=0&&s<6){
+      if(same(tail[ti],words[wi].k)){s++;ti--;wi--}
+      else if(skips<2&&ti>0&&same(tail[ti-1],words[wi].k)){ti--;skips++}
+      else if(skips<2&&wi>0&&same(tail[ti],words[wi-1].k)){wi--;skips++}
+      else break;
+    }
+    const jump=j-pos;
+    const need = jump<=2 ? 1 : jump<=8 ? 2 : 3;
+    if(s>=need && (s>bestScore || (s===bestScore && Math.abs(jump)<Math.abs(best-pos)))){best=j;bestScore=s}
+  }
+  if(best>=pos-1 && best+1>pos){ goPos(best+1); return true }
+  return false;
+}
+
+// ---------- speech recognition ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec=null, want=false, lastCount=0, silence=null;
+function onWords(text,isFinal){
+  if(typeof counting!=='undefined'&&counting){lastCount=text.split(/\s+/).filter(Boolean).length;return}
+  if(lastCount===1e9){lastCount=text.split(/\s+/).filter(Boolean).length;return}
+  $('#heard').style.color='';
+  $('#heard').textContent=text.split(/\s+/).slice(-10).join(' ');
+  const all=text.split(/\s+/).filter(Boolean);
+  const delta=all.length-lastCount;
+  if(delta>0) heardInLine+=delta;
+  lastCount=Math.max(lastCount,all.length);
+  const tail=all.slice(-6).map(key).filter(Boolean);
+  // try progressively shorter tails so the newest word drives movement
+  matchTail(tail);
+  clearTimeout(silence);
+  silence=setTimeout(lineCheck, isFinal?250:1100);
+}
+function lineCheck(){
+  if(!$('#lenient').checked) return;
+  const L=lines[curLine]; if(!L) return;
+  const len=L.end-L.start, left=L.end-pos, readFrac=(pos-L.start)/len;
+  // user spoke roughly the whole line (even if words were wrong) -> move on
+  if(left<=2 || readFrac>=0.6 || heardInLine>=Math.max(2,Math.ceil(len*0.7))) nextLine();
+}
+function startRec(){
+  if(!SR){showWarn('Is browser mein voice recognition nahi hai. iPhone par Safari use karo (iOS 14.5+), aur Dictation ON rakho.');return}
+  want=true;
+  if(rec){try{rec.start()}catch(e){};return}
+  rec=new SR(); rec.lang=$('#lang').value; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+  rec.onstart=()=>{recAt=Date.now();lastCount=0;setMic(true);if(earLive)setTimeout(earKeep,400)};
+  rec.onresult=e=>{
+    let txt='';let fin=false;
+    for(let i=0;i<e.results.length;i++){txt+=e.results[i][0].transcript+' ';if(i===e.results.length-1)fin=e.results[i].isFinal}
+    onWords(txt.trim(),fin);
+  };
+  rec.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;setMic(false);
+      showStageMsg('Mic permission nahi mili. Settings → Safari → Microphone → Allow, aur Dictation ON karo.')}
+  };
+  rec.onend=()=>{ recAt=Date.now(); setMic(false); lastCount=0; if(want) setTimeout(()=>{try{rec.start()}catch(e){}},150) };
+  try{rec.start()}catch(e){}
+}
+function stopRec(){want=false;try{rec&&rec.stop()}catch(e){};setMic(false)}
+function setMic(on){$('#mic').classList.toggle('live',on);$('#mict').textContent=on?'Sun raha':'Mic off'}
+function showWarn(m){const w=$('#warn');w.textContent=m;w.style.display='block'}
+function showStageMsg(m){$('#heard').textContent=m;$('#heard').style.color='#ff8a80'}
+
+// ---------- earphone / headset button remote (Media Session) ----------
+// iPhone EarPods: 1 press = play/pause, 2 = next track, 3 = previous track.
+// A web page only receives these while it is "playing" audio, so we loop near-silent audio.
+let earAudio=null, earLive=false, lastPress=0, earTest=false, selfAt=0, recAt=0, earLog=[];
+function earKeep(){if(earAudio&&earLive&&earAudio.paused){selfAt=Date.now();earAudio.play().catch(()=>{})}try{navigator.mediaSession.playbackState='playing'}catch(e){}}
+function press(f,name){
+  const t=Date.now();
+  earLog.unshift(name);earLog=earLog.slice(0,4);
+  if(earTest){$('#btntest').textContent='Button mila ✓ ('+name+') — chal raha hai!';$('#btntest').style.color='#34c759';setTimeout(earKeep,200);return}
+  if(t-lastPress>500){lastPress=t;f();flash();$('#heard').style.color='';$('#heard').textContent='🎧 button'}
+  setTimeout(earKeep,200);
+}
+function earOn(){
+  if(!earAudio){
+    earAudio=document.createElement('audio');earAudio.src='silence.wav';earAudio.loop=true;earAudio.preload='auto';
+    earAudio.setAttribute('playsinline','');earAudio.setAttribute('webkit-playsinline','');document.body.appendChild(earAudio);
+  }
+  earLive=true; selfAt=Date.now(); earAudio.play().catch(()=>{});
+  const ms=navigator.mediaSession; if(!ms) return;
+  try{ms.metadata=new MediaMetadata({title:'Voice Prompter',artist:'Button = agli line',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
+  const h={play:()=>press(nextLine,'play'),pause:()=>press(nextLine,'pause'),stop:()=>press(nextLine,'stop'),
+           nexttrack:()=>press(nextLine,'next'),previoustrack:()=>press(prevLine,'prev'),
+           seekforward:()=>press(nextLine,'seek+'),seekbackward:()=>press(prevLine,'seek-')};
+  for(const k in h){try{ms.setActionHandler(k,h[k])}catch(e){}}
+  try{ms.playbackState='playing'}catch(e){}
+}
+function flash(){const b=$('#next');b.style.setProperty('background','#ff3b30','important');setTimeout(()=>b.style.removeProperty('background'),250)}
+function earOff(){
+  earLive=false; if(earAudio){selfAt=Date.now();earAudio.pause()}
+  const ms=navigator.mediaSession; if(!ms) return;
+  ['play','pause','stop','nexttrack','previoustrack','seekforward','seekbackward'].forEach(k=>{try{ms.setActionHandler(k,null)}catch(e){}});
+}
+// status line for the Button test
+setInterval(()=>{
+  if(!earTest||!earAudio) return;
+  const st=$('#btnstat'); if(!st) return;
+  st.textContent='Audio: '+(earAudio.paused?'band ✗':'chal raha ✓')+' · Media control: '+(navigator.mediaSession?'hai ✓':'nahi ✗')+(earLog.length?' · Mila: '+earLog.join(', '):'');
+},500);
+
+// ---------- wake lock ----------
+let wl=null;
+async function wake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#stage').classList.contains('on'))wake()});
+
+// ---------- UI ----------
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(isIOS&&!standalone) $('#hsbanner').style.display='block';
+function applyFs(v){document.documentElement.style.setProperty('--fs',v+'px');store.set('fs5',v);$('#fs').value=v;$('#fs2').value=v}
+applyFs(+store.get('fs5',38));
+function setLang(v){$('#lang').value=v;document.querySelectorAll('#langseg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='en-US'&&b.dataset.v==='en-IN')))}
+setLang($('#lang').value||'hi-IN');
+$('#langseg').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v)};
+function meta(){const n=$('#script').value.split(/\s+/).filter(Boolean).length;const m=Math.max(1,Math.round(n/130));$('#meta').textContent=n?`${n} shabd · ~${m} min`:'';}
+$('#script').addEventListener('input',()=>{meta();store.set('script',$('#script').value)});meta();
+$('#fs').oninput=()=>applyFs(+$('#fs').value);
+$('#paste').onclick=async()=>{
+  try{const t=await navigator.clipboard.readText();if(t){$('#script').value=t;meta();store.set('script',t)}}
+  catch(e){$('#script').focus();showWarn('Script box mein long-press karke “Paste” dabao.')}
+};
+$('#saved').onchange=async()=>{
+  const f=$('#saved').value; if(!f) return;
+  try{const r=await fetch(f,{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();$('#script').value=t.trim();meta();store.set('script',$('#script').value);$('#script').scrollTop=0}
+  catch(e){showWarn('Script load nahi hui, internet check karo.')}
+  $('#saved').value='';
+};
+let clearArm=0;
+$('#clear').onclick=()=>{
+  if(Date.now()-clearArm<2500){$('#script').value='';meta();store.set('script','');$('#clear').textContent='Saaf karo';clearArm=0;$('#script').focus();return}
+  clearArm=Date.now();$('#clear').textContent='Pakka? Phir tap karo';setTimeout(()=>{$('#clear').textContent='Saaf karo'},2500);
+};
+let counting=false, hush=null;
+// iPhone: playing a short sound of our own makes iOS pause other apps' music/video (YouTube, Music, Spotify…)
+function stopOtherAudio(){
+  // with the mic on, the mic itself already pauses other audio; don't change the session then
+  try{ if(navigator.audioSession&&!$('#voice').checked) navigator.audioSession.type='playback'; }catch(e){}
+  if(!hush){hush=document.createElement('audio');hush.src='silence.wav';hush.setAttribute('playsinline','');document.body.appendChild(hush)}
+  hush.currentTime=0;
+  hush.play().then(()=>setTimeout(()=>{ if(!earLive){hush.pause()} try{ if(navigator.audioSession&&!$('#voice').checked) navigator.audioSession.type='auto'; }catch(e){} },1200)).catch(()=>{});
+}
+$('#btntestbtn').onclick=()=>{
+  if(earTest){earTest=false;earOff();$('#btntestbtn').textContent='Test';$('#btntest').textContent='Test dabao, phir earphone ka button dabao';$('#btntest').style.color='';return}
+  earTest=true;earOn();$('#btntestbtn').textContent='Band karo';$('#btntest').style.color='';
+  $('#btntest').textContent='Ab earphone ka beech wala button 1 baar dabao…';
+};
+$('#start').onclick=()=>{
+  if(earTest){earTest=false;$('#btntestbtn').textContent='Test';}
+  if(!$('#script').value.trim()){showWarn('Pehle script daalo.');$('#script').focus();return}
+  $('#warn').style.display='none';
+  store.set('script',$('#script').value);store.set('lang',$('#lang').value);
+  store.set('mirror',$('#mirror').checked);store.set('lenient',$('#lenient').checked);
+  store.set('voice',$('#voice').checked);store.set('ear3',$('#ear').checked);
+  $('#stage').classList.toggle('novoice',!$('#voice').checked);$('#stage').classList.add('one');
+  $('#stage').classList.toggle('mirror',$('#mirror').checked);$('#mirror2').checked=$('#mirror').checked;
+  if(rec&&rec.lang!==$('#lang').value){stopRec();rec=null}
+  $('#setup').style.display='none';$('#dock').style.display='none';$('#stage').classList.add('on');
+  build();
+  stopOtherAudio();
+  // mic + audio must start inside this tap on iPhone; the countdown only hides early words
+  if($('#ear').checked) earOn();
+  if($('#voice').checked) startRec(); else setMic(false);
+  wake(); countdown();
+};
+function countdown(){
+  counting=true;let n=3;const c=$('#count');c.classList.add('on');c.textContent=n;
+  const t=setInterval(()=>{n--;if(n>0){c.textContent=n}else{clearInterval(t);c.classList.remove('on');counting=false;lastCount=1e9}},700);
+}
+function closeStage(){stopRec();earOff();$('#sheet').classList.remove('on');$('#stage').classList.remove('on');$('#setup').style.display='';$('#dock').style.display='';try{wl&&wl.release()}catch(e){}}
+$('#back').onclick=closeStage;
+$('#mic').onclick=()=>{want?stopRec():startRec()};
+$('#next').onclick=nextLine; $('#prev').onclick=prevLine;
+$('#aa').onclick=()=>$('#sheet').classList.add('on');
+$('#sheetok').onclick=()=>$('#sheet').classList.remove('on');
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')});
+$('#fs2').oninput=()=>{applyFs(+$('#fs2').value);scrollToLine()};
+$('#mirror2').onchange=()=>{const m=$('#mirror2').checked;$('#mirror').checked=m;store.set('mirror',m);$('#stage').classList.toggle('mirror',m)};
+$('#restart').onclick=()=>{pos=0;setLine(0,true);$('#sheet').classList.remove('on')};
+// tap a word to jump there
+$('#text').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){goPos(+w.id.slice(1))}});
+document.addEventListener('keydown',e=>{
+  if(!$('#stage').classList.contains('on')) return;
+  if(['ArrowDown','ArrowRight','PageDown',' ','Enter','MediaTrackNext','MediaPlayPause'].includes(e.key)){e.preventDefault();nextLine()}
+  else if(['ArrowUp','ArrowLeft','PageUp','MediaTrackPrevious','Backspace'].includes(e.key)){e.preventDefault();prevLine()}
+  else if(e.key==='Escape'){closeStage()}
+});
+window.addEventListener('resize',()=>setTimeout(scrollToLine,150));
+let ty=null,wheelAt=0;
+$('#scroller').addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+$('#scroller').addEventListener('touchend',e=>{if(ty===null)return;const dy=e.changedTouches[0].clientY-ty;ty=null;
+  if(dy<-40)nextLine();else if(dy>40)prevLine()});
+$('#scroller').addEventListener('wheel',e=>{e.preventDefault();const t=Date.now();if(t-wheelAt<450||Math.abs(e.deltaY)<8)return;wheelAt=t;
+  if(e.deltaY>0)nextLine();else prevLine()},{passive:false});
+if(!SR) showWarn('Is browser mein voice recognition nahi mila. iPhone par Safari use karo (iOS 14.5+).');
+
+// test hook
+window.__vp={press,next:nextLine,earOn,earLiveState:()=>({earLive,paused:earAudio&&earAudio.paused}),feed:onWords,state:()=>({pos,curLine,heardInLine}),key,lineCheck};
+}
+</script>
+</body>
+</html>
