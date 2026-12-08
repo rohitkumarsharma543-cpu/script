@@ -195,6 +195,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   // The page itself can not scroll: the script only moves when this code moves it.
   var vp=document.getElementById('vp'), M=vp.querySelector('main');
   var busy=0, y=0, target=null, anim=0;
+  // Mac / laptop (mouse or trackpad, no touch screen) = READ mode: trackpad scrolls freely, arrow keys step, mic stays off.
+  // Phone / tablet = unchanged: voice + remote.
+  var DESK=!navigator.maxTouchPoints&&!!window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   function lineH(){ return parseFloat(getComputedStyle(document.body).fontSize)*1.65; }
   function maxY(){ return Math.max(0,M.offsetHeight-vp.clientHeight*0.5); }
   function setY(v){ y=Math.max(0,Math.min(maxY(),v)); M.style.transform='translateY('+(-y)+'px)'; try{ localStorage.setItem('sy',Math.round(y)); }catch(e){} }
@@ -229,6 +232,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   document.addEventListener('mousedown',function(){ try{ document.body.focus({preventScroll:true}); }catch(e){} });
   window.addEventListener('wheel',function(e){
     e.preventDefault();
+    if(DESK){ cancelAnimationFrame(anim); target=null; setY(y+e.deltaY*(e.deltaMode===1?lineH():1)); return; }
     var t=Date.now(); if(t-wAt<600||Math.abs(e.deltaY)<4) return; wAt=t; step(e.deltaY>0?1:-1);
   },{passive:false});
   // swipe (finger, or a remote that sends swipes): any swipe, short or long, = one small step
@@ -310,11 +314,11 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   bR.onclick=function(){ setMode('remote'); };
   bV.onclick=function(){ setMode('voice',true); };
   // one mode only: voice listens all the time AND the remote works together with it
-  var savedMode='voice';
+  var savedMode=DESK?'remote':'voice';
   setMode(savedMode,false);
   // voice mode saved from last time: the mic needs one tap to start (browser rule)
   document.addEventListener('touchend',function(){ if(savedMode==='voice'&&bV.classList.contains('on')&&!want) startRec(); },{once:true});
-  document.addEventListener('click',function(e){ if(bV.classList.contains('on')&&!want&&!e.target.closest('.mode')) startRec(); });
+  document.addEventListener('click',function(e){ if(!DESK&&bV.classList.contains('on')&&!want&&!e.target.closest('.mode')) startRec(); });
   window.__vt={feed:onWords,state:function(){return {pos:pos,cur:cur,y:y,want:want}},startRec:startRec,setMode:setMode,lineCheck:lineCheck};
   // every time the page opens, the script starts from the very beginning
   try{ localStorage.removeItem('sy'); }catch(e){}
