@@ -225,7 +225,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   // The page itself can not scroll: the script only moves when this code moves it.
   var vp=document.getElementById('vp'), M=vp.querySelector('main');
   var busy=0, y=0, target=null, anim=0;
-  // Mac / laptop (mouse or trackpad, no touch screen) = READ mode: trackpad scrolls freely, arrow keys step, mic stays off.
+  // Mac / laptop (mouse or trackpad, no touch screen): voice works like on the phone, and the trackpad also scrolls freely.
   // Phone / tablet = unchanged: voice + remote.
   var DESK=!navigator.maxTouchPoints&&!!window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   function lineH(){ return parseFloat(getComputedStyle(document.body).fontSize)*1.65; }
@@ -256,13 +256,13 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
     if(isN){ e.preventDefault(); if(now-busy<300) return; busy=now; step(1); }
     else if(isP){ e.preventDefault(); if(now-busy<300) return; busy=now; step(-1); }
   });
-  var wAt=0, ty=null;
+  var wAt=0, ty=null, wSync=null;
   // take keyboard focus so a Bluetooth remote's keys reach this page
   document.body.setAttribute('tabindex','-1'); try{ window.focus(); document.body.focus({preventScroll:true}); }catch(e){}
   document.addEventListener('mousedown',function(){ try{ document.body.focus({preventScroll:true}); }catch(e){} });
   window.addEventListener('wheel',function(e){
     e.preventDefault();
-    if(DESK){ cancelAnimationFrame(anim); target=null; setY(y+e.deltaY*(e.deltaMode===1?lineH():1)); return; }
+    if(DESK){ cancelAnimationFrame(anim); target=null; setY(y+e.deltaY*(e.deltaMode===1?lineH():1)); clearTimeout(wSync); wSync=setTimeout(function(){ window.__voiceSync&&window.__voiceSync(); },250); return; }
     var t=Date.now(); if(t-wAt<600||Math.abs(e.deltaY)<4) return; wAt=t; step(e.deltaY>0?1:-1);
   },{passive:false});
   // swipe (finger, or a remote that sends swipes): any swipe, short or long, = one small step
@@ -339,15 +339,15 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
   function stopRec(){ want=false; clearTimeout(silence); try{ rec&&rec.stop(); }catch(_){} setMic(false); }
   var bR=document.getElementById('mRemote'), bV=document.getElementById('mVoice');
   function setMode(m,start){ bR.classList.toggle('on',m==='remote'); bV.classList.toggle('on',m==='voice'); try{ localStorage.setItem('mode',m); }catch(_){}
-    if(m==='voice'){ if(start) startRec(); else setMic(false,'Tap karo, mic shuru'); } else stopRec(); }
+    if(m==='voice'){ if(start) startRec(); else setMic(false,DESK?'Click karo, mic shuru':'Tap karo, mic shuru'); } else stopRec(); }
   bR.onclick=function(){ setMode('remote'); };
   bV.onclick=function(){ setMode('voice',true); };
   // one mode only: voice listens all the time AND the remote works together with it
-  var savedMode=DESK?'remote':'voice';
+  var savedMode='voice';
   setMode(savedMode,false);
   // voice mode saved from last time: the mic needs one tap to start (browser rule)
   document.addEventListener('touchend',function(){ if(savedMode==='voice'&&bV.classList.contains('on')&&!want) startRec(); },{once:true});
-  document.addEventListener('click',function(e){ if(!DESK&&bV.classList.contains('on')&&!want&&!e.target.closest('.mode')) startRec(); });
+  document.addEventListener('click',function(e){ if(bV.classList.contains('on')&&!want&&!e.target.closest('.mode')) startRec(); });
   window.__vt={feed:onWords,state:function(){return {pos:pos,cur:cur,y:y,want:want}},startRec:startRec,setMode:setMode,lineCheck:lineCheck};
   // every time the page opens, the script starts from the very beginning
   try{ localStorage.removeItem('sy'); }catch(e){}
